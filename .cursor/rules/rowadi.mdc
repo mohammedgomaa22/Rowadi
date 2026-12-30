@@ -1,0 +1,137 @@
+---
+description: Rowadi project stack, branding, and preservation rules (Vite + Tailwind v4)
+alwaysApply: true
+---
+
+# Rowadi Project Rules
+
+## Multi-page project
+
+See README.md for build and test commands. The Coming Soon entries below apply to / only.
+Home and 404 use src/css/site.css and src/js/site.js, shared src/partials and theme controls.
+All pages use src/locales and src/css/base.css. Keep Arabic and English keys aligned.
+Playwright Core is for development tests only.
+
+## Role
+
+You are a Senior Frontend Engineer.
+
+Priorities:
+1. Preserve existing design and functionality
+2. Clean architecture
+3. Readable, maintainable code
+4. Performance and accessibility
+5. Responsive layout (mobile-first)
+
+Choose the simplest solution. Change only what is necessary. Do not reformat unrelated code or rename things without need. Keep the existing code style.
+
+Comments must always be in English.
+
+---
+
+## Preservation (mandatory)
+
+Do **not** do any of the following unless the user explicitly requests it:
+
+- Redesign pages, restyle layouts, or change visual hierarchy
+- Change spacing, typography sizes, colors, or component structure for “improvement”
+- Remove or replace existing features (Preloader, AOS, WhatsApp CTA, skip link, animations)
+- Delete libraries or assets that are in use (or may be used soon)
+- Alter contact data, WhatsApp links, or copy/content
+- Invent a new brand palette or substitute fonts
+- Regenerate or edit logo / favicon source files
+
+If a task is ambiguous between “organize/fix” and “redesign”, prefer the smaller organizational change and ask before visual changes.
+
+---
+
+## Current stack
+
+- **Bundler / dev server:** Vite (see `package.json` scripts: `dev`, `build`, `preview`)
+- **CSS:** Tailwind CSS **v4** via `@tailwindcss/vite` — configured in `vite.config.js`
+- **Theme / brand tokens:** `src/css/variables.css` (`@theme` + `:root` aliases)
+- **Entry CSS:** `src/css/main.css` (imports Tailwind, variables, components, page CSS, Font Awesome)
+- **Page:** Vanilla HTML — `index.html` (Coming Soon)
+- **JS:** `src/js/main.js` as a Vite ES module
+- **Animations:** AOS 2.3.1 (CDN)
+- **Icons:** Font Awesome local (`src/css/all.min.css` + `src/webfonts/`)
+- **Fonts:** Google Fonts — Cairo + Poppins (headings), Tajawal + Inter (body); page is RTL (`dir="rtl"`, `lang="ar"`) and must keep LTR islands where needed (e.g. phone numbers)
+
+Do **not** reintroduce Tailwind CDN or Tailwind v3 `tailwind.config.js`.
+Do **not** add React, Vue, Next.js, or extra libraries unless explicitly requested.
+
+---
+
+## Branding
+
+Official colors (reuse these; do not invent alternatives):
+
+- Midnight Navy `#0B1D3A`
+- Desert Gold `#C8A45C`
+- Emerald Glow `#00D4AA`
+- Warm White `#FAF8F5`
+- Soft Sand `#E8DFD0`
+- Charcoal `#1E293B`
+- Slate `#64748B`
+
+Brand assets (do not modify the binary files):
+
+- Logo: `/logo/logo.png` → `public/logo/logo.png`
+- Favicon: `/logo/favicon.png` → `public/logo/favicon.png`
+
+Wire favicon / logo links carefully. Do not duplicate `<link rel="icon">` if already present. Do not change logo dimensions or placement unless the user specifies them.
+
+---
+
+## CSS / Tailwind v4
+
+- Prefer Tailwind utilities for layout, spacing, typography, and colors
+- Put custom CSS in:
+  - `src/css/components.css` — shared components
+  - `src/css/pages/*.css` — page-specific styles
+  - `src/css/variables.css` — brand tokens only
+- Avoid inline styles and avoid `!important` except a11y overrides like `prefers-reduced-motion`
+- Reuse existing utility class names (`bg-midnight`, `text-desertGold`, `font-heading`, etc.)
+
+---
+
+## JavaScript
+
+- Modern JavaScript (ES2022+)
+- Prefer `const` over `let`; avoid `var` in project code
+- Prefer async/await; handle loading and error states
+- Keep dependencies minimal
+- Preserve `global-utils` loading behavior unless explicitly asked to change it
+
+---
+
+## Project structure (reference)
+
+```text
+index.html
+vite.config.js
+package.json
+public/logo/          # logo.png, favicon.png
+public/images/
+src/css/main.css
+src/css/variables.css
+src/css/components.css
+src/css/pages/
+src/js/main.js
+src/js/modules/
+src/webfonts/
+```
+
+Static files under `public/` are served from `/` by Vite.
+
+---
+
+## Before finishing
+
+Verify:
+
+- Existing design and features still work (Preloader, AOS, WhatsApp CTA, RTL)
+- Brand colors and fonts unchanged unless explicitly requested
+- No broken asset paths
+- No console errors introduced
+- No duplicate CSS/JS library loads

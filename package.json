@@ -1,0 +1,37 @@
+{
+  "name": "rowadi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rowadi — Coming Soon",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:en": "vite --mode en",
+    "build": "vite build",
+    "build:en": "vite build --mode en",
+    "preview": "vite preview",
+    "test": "npm run build && npm run build:en && node scripts/test.mjs",
+    "preview:en": "vite preview --mode en",
+    "lint": "node scripts/lint.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohammedgomaa22/Rowadi.git"
+  },
+  "keywords": [
+    "rowadi",
+    "coming-soon"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mohammedgomaa22/Rowadi/issues"
+  },
+  "homepage": "https://github.com/mohammedgomaa22/Rowadi#readme",
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  }
+}

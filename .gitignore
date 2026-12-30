@@ -7,14 +7,13 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-Project_Files&Data
+Notes&Data
 node_modules
 dist
 dist-ssr
 *.local
 
 # Editor directories and files
-tailwind.config.js
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -24,3 +23,5 @@ tailwind.config.js
 *.njsproj
 *.sln
 *.sw?
+
+dist-en

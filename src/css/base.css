@@ -1,0 +1,48 @@
+/* Shared foundation for Coming Soon + site pages */
+@import "tailwindcss";
+@import "./variables.css";
+@import "./all.min.css";
+
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Release the overlay even if scripts or external resources fail. */
+#preloader {
+  animation: release-overlay 0s 8s forwards;
+}
+
+@keyframes release-overlay {
+  to { visibility: hidden; pointer-events: none; }
+}
+
+@media (scripting: none) {
+  #preloader { display: none; }
+  [data-aos] { opacity: 1 !important; transform: none !important; }
+}

@@ -1,0 +1,40 @@
+/* Coming Soon entry CSS — path must stay stable for index.html */
+@import "./base.css";
+@import "./components.css";
+@import "./pages/coming-soon.css";
+
+/* Coming Soon locked appearance (no theme switching) */
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--color-warm-white);
+  background-color: var(--color-midnight);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-midnight);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-hover);
+}
+
+body,
+body * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) var(--color-midnight);
+}

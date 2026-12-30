@@ -1,0 +1,91 @@
+/* Rowadi brand tokens — Tailwind v4 @theme + semantic aliases + theme surfaces */
+
+@theme {
+  /* Brand palette (stable utility colors) */
+  --color-midnight: #0B1D3A;
+  --color-desertGold: #C8A45C;
+  --color-desertGold-hover: #B8934B;
+  --color-desertGold-light: #E2CA94;
+  --color-desertGold-dark: #9F7E36;
+  --color-emeraldGlow: #00D4AA;
+  --color-emeraldGlow-light: #33DDBB;
+  --color-emeraldGlow-dark: #00A888;
+  --color-warmWhite: #FAF8F5;
+  --color-softSand: #E8DFD0;
+  --color-charcoal: #1E293B;
+  --color-slateText: #64748B;
+
+  /* Typography */
+  --font-heading: "Cairo", "Poppins", sans-serif;
+  --font-body: "Tajawal", "Inter", sans-serif;
+}
+
+:root {
+  /* Brand aliases for custom CSS (unchanged values) */
+  --color-midnight: #0B1D3A;
+  --color-gold: #C8A45C;
+  --color-gold-hover: #B8934B;
+  --color-emerald: #00D4AA;
+  --color-warm-white: #FAF8F5;
+  --color-soft-sand: #E8DFD0;
+  --color-charcoal: #1E293B;
+  --color-slate: #64748B;
+
+  --primary-color: var(--color-gold);
+  --secondary-color: var(--color-midnight);
+
+  --font-heading: "Cairo", "Poppins", sans-serif;
+  --font-body: "Tajawal", "Inter", sans-serif;
+}
+
+/*
+  Theme surfaces apply only when data-theme is set (site pages).
+  Coming Soon has no data-theme and keeps its existing dark utilities/styles.
+*/
+html[data-theme="light"] {
+  color-scheme: light;
+  --surface-page: #faf8f5;
+  --surface-elevated: #ffffff;
+  --surface-header: rgba(250, 248, 245, 0.92);
+  --surface-footer: #f3eee6;
+  --surface-muted: #e8dfd0;
+  --text-primary: #0b1d3a;
+  --text-secondary: #1e293b;
+  --text-muted: #64748b;
+  --border-subtle: rgba(11, 29, 58, 0.12);
+  --border-accent: rgba(200, 164, 92, 0.45);
+  --shadow-soft: 0 10px 24px rgba(11, 29, 58, 0.08);
+  --preloader-bg: #faf8f5;
+  --preloader-panel: rgba(255, 255, 255, 0.9);
+  --mesh-gold: rgba(200, 164, 92, 0.2);
+  --mesh-emerald: rgba(0, 212, 170, 0.12);
+  --nav-disabled: rgba(11, 29, 58, 0.38);
+  --action-bg: rgba(255, 255, 255, 0.85);
+  --scrollbar-track: #e8dfd0;
+  --scrollbar-thumb: #c8a45c;
+  --theme-color-meta: #faf8f5;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-page: #0b1d3a;
+  --surface-elevated: #1e293b;
+  --surface-header: rgba(11, 29, 58, 0.88);
+  --surface-footer: rgba(11, 29, 58, 0.95);
+  --surface-muted: #1e293b;
+  --text-primary: #faf8f5;
+  --text-secondary: #e8dfd0;
+  --text-muted: #64748b;
+  --border-subtle: rgba(200, 164, 92, 0.18);
+  --border-accent: rgba(200, 164, 92, 0.45);
+  --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.28);
+  --preloader-bg: #0b1d3a;
+  --preloader-panel: rgba(30, 41, 59, 0.8);
+  --mesh-gold: rgba(200, 164, 92, 0.14);
+  --mesh-emerald: rgba(0, 212, 170, 0.08);
+  --nav-disabled: rgba(232, 223, 208, 0.45);
+  --action-bg: rgba(30, 41, 59, 0.65);
+  --scrollbar-track: #0b1d3a;
+  --scrollbar-thumb: #c8a45c;
+  --theme-color-meta: #0b1d3a;
+}

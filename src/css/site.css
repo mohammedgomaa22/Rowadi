@@ -1,0 +1,76 @@
+/* Full-site entry — does not import Coming Soon page CSS */
+@import "./base.css";
+@import "./components.css";
+@import "./layout.css";
+@import "./pages/home.css";
+@import "./pages/not-found.css";
+
+body.site-body {
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-primary);
+  background-color: var(--surface-page);
+}
+
+body.site-body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 50% 20%, var(--mesh-gold) 0%, transparent 55%),
+    radial-gradient(circle at 85% 70%, var(--mesh-emerald) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, var(--mesh-gold) 0%, transparent 50%);
+}
+
+body.site-body > * {
+  position: relative;
+  z-index: 1;
+}
+
+body.site-body ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body.site-body ::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+body.site-body ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+body.site-body ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-hover);
+}
+
+body.site-body,
+body.site-body * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.site-preloader,
+#preloader {
+  background: var(--preloader-bg);
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.site-preloader__panel {
+  background: var(--preloader-panel);
+  border-color: color-mix(in srgb, var(--color-gold) 50%, transparent);
+}
+
+.site-preloader.hide,
+#preloader.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

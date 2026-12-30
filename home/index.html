@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-locale="ar" class="scroll-smooth">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+  <title>{{t:home.title}}</title>
+  <meta name="description" content="{{t:home.description}}" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <!-- Canonical deferred until SITE_ORIGIN is set in src/js/modules/site-config.js -->
+
+  <link rel="icon" type="image/png" href="/logo/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="/src/css/site.css">
+</head>
+
+<body class="site-body selection:bg-desertGold selection:text-midnight overflow-x-hidden relative">
+  <div class="site-shell">
+    <a href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-50 focus:bg-desertGold focus:text-midnight focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-xl font-bold">
+      {{t:common.skipToContent}}
+    </a>
+
+    <div id="preloader" class="site-preloader fixed inset-0 z-[9999] flex items-center justify-center" aria-hidden="true">
+      <div class="relative w-16 h-16 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-2xl border-2 border-desertGold/30 animate-ping"></div>
+        <div
+          class="site-preloader__panel w-14 h-14 rounded-2xl border flex items-center justify-center shadow-lg shadow-desertGold/20">
+          <span class="text-desertGold font-heading font-black text-2xl tracking-wider">R</span>
+        </div>
+      </div>
+    </div>
+
+    <div data-layout="header"></div>
+
+    <main id="main-content" class="site-main" role="main">
+      <section class="home-hero" data-aos="fade-up" data-aos-duration="700">
+        <p class="home-hero__eyebrow">{{t:home.eyebrow}}</p>
+        <h1 class="home-hero__title">
+          {{t:home.headline}}
+          <span class="text-gold-gradient block">{{t:home.headlineAccent}}</span>
+        </h1>
+        <p class="home-hero__text">{{t:home.text}}</p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://wa.me/201026053956" target="_blank" rel="noopener noreferrer">{{t:common.whatsappCta}}</a>
+          <a class="btn btn-secondary" href="/">{{t:common.launchPage}}</a>
+        </div>
+        <p class="home-hero__note">{{t:home.note}}</p>
+      </section>
+    </main>
+
+    <div data-layout="footer"></div>
+  </div>
+
+  <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script type="module" src="/src/js/site.js"></script>
+</body>
+
+</html>

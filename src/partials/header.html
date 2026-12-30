@@ -1,0 +1,54 @@
+<!-- Shared site header (inlined at build/dev via Vite transformIndexHtml) -->
+<header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <a class="site-logo" href="/home/" aria-label="{{t:common.homeAria}}">
+      <img src="/logo/logo.png" alt="{{t:common.brandName}} {{t:common.brandNameEn}}" width="200" height="88" decoding="async">
+    </a>
+
+    <nav class="site-nav" aria-label="{{t:common.mainNavLabel}}">
+      <a class="site-nav__link" href="/home/" data-nav="home">{{t:navigation.home}}</a>
+      <span class="site-nav__link is-disabled" data-nav="services" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.services}}</span>
+      <span class="site-nav__link is-disabled" data-nav="products" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.products}}</span>
+      <span class="site-nav__link is-disabled" data-nav="work" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.work}}</span>
+      <span class="site-nav__link is-disabled" data-nav="about" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.about}}</span>
+      <span class="site-nav__link is-disabled" data-nav="contact" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.contact}}</span>
+    </nav>
+
+    <div class="site-header__actions">
+      <button
+        type="button"
+        class="theme-toggle"
+        data-theme-toggle
+        data-label-to-dark="{{t:common.themeToggleLight}}"
+        data-label-to-light="{{t:common.themeToggleDark}}"
+        aria-pressed="false"
+        aria-label="{{t:common.themeToggleLight}}"
+      >
+        <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true"><i class="fa-solid fa-sun"></i></span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true"><i class="fa-solid fa-moon"></i></span>
+      </button>
+      <span class="lang-switch" data-lang-switch aria-disabled="true" title="{{t:common.langSwitchTitle}}">EN</span>
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        data-label-open="{{t:common.openMenu}}"
+        data-label-close="{{t:common.closeMenu}}"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="{{t:common.openMenu}}"
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="site-nav-mobile" data-nav-mobile aria-label="{{t:common.mobileNavLabel}}">
+    <a class="site-nav-mobile__link" href="/home/" data-nav="home">{{t:navigation.home}}</a>
+    <span class="site-nav-mobile__link is-disabled" data-nav="services" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.services}}</span>
+    <span class="site-nav-mobile__link is-disabled" data-nav="products" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.products}}</span>
+    <span class="site-nav-mobile__link is-disabled" data-nav="work" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.work}}</span>
+    <span class="site-nav-mobile__link is-disabled" data-nav="about" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.about}}</span>
+    <span class="site-nav-mobile__link is-disabled" data-nav="contact" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.contact}}</span>
+  </nav>
+</header>

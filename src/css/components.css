@@ -1,0 +1,127 @@
+/* Shared reusable components */
+
+/* Luxury Glass Card */
+.glass-panel {
+  background: rgba(30, 41, 59, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(200, 164, 92, 0.22);
+}
+
+.glass-panel-subtle {
+  background: rgba(11, 29, 58, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 223, 208, 0.12);
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: shimmer 3s infinite;
+}
+
+/* Elegant Gold Gradient Text — padding prevents clipping of Arabic diacritics */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFF5DF 0%, #D4B26F 45%, #A8863E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+  padding-top: 0.12em;
+  padding-bottom: 0.18em;
+  line-height: inherit;
+}
+
+/* Shared buttons (site pages) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: 0.75rem;
+  padding: 0.8rem 1.25rem;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--color-gold);
+  color: var(--color-midnight);
+  box-shadow: var(--shadow-soft, 0 10px 24px rgba(200, 164, 92, 0.2));
+}
+
+.btn-primary:hover {
+  background: var(--color-gold-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-gold);
+  border: 1px solid var(--border-accent, rgba(200, 164, 92, 0.45));
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-gold);
+  background: rgba(200, 164, 92, 0.08);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+/* Section heading pattern */
+.section-heading {
+  text-align: center;
+  max-width: 40rem;
+  margin-inline: auto;
+  margin-bottom: 2rem;
+}
+
+.section-heading__title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  color: var(--text-primary, var(--color-warm-white));
+  margin-bottom: 0.5rem;
+}
+
+.section-heading__text {
+  color: var(--text-muted, var(--color-slate));
+  line-height: 1.7;
+  font-size: 0.95rem;
+}

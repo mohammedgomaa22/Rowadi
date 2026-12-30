@@ -1,0 +1,41 @@
+<!-- Shared site footer (inlined at build/dev via Vite transformIndexHtml) -->
+<footer class="site-footer" data-site-footer>
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="site-logo" href="/home/" aria-label="{{t:common.homeAria}}">
+        <img src="/logo/logo.png" alt="{{t:common.brandName}} {{t:common.brandNameEn}}" width="180" height="79" decoding="async">
+      </a>
+      <p>{{t:footer.brandBlurb}}</p>
+    </div>
+
+    <div>
+      <h2 class="site-footer__title">{{t:footer.quickLinks}}</h2>
+      <ul class="site-footer__links">
+        <li><a href="/home/">{{t:navigation.home}}</a></li>
+        <li><span class="is-disabled" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.services}}</span></li>
+        <li><span class="is-disabled" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.products}}</span></li>
+        <li><span class="is-disabled" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.work}}</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="site-footer__title">{{t:footer.contactTitle}}</h2>
+      <ul class="site-footer__links">
+        <li><span class="is-disabled" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:footer.about}}</span></li>
+        <li><span class="is-disabled" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:footer.contact}}</span></li>
+        <li><span class="is-disabled" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:footer.privacy}}</span></li>
+        <li>
+          <a href="https://wa.me/201026053956" target="_blank" rel="noopener noreferrer" dir="ltr">
+            +20 102 605 3956
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="site-footer__copy">
+    <span dir="ltr">&copy; <span data-year></span> {{t:common.brandNameEn}}</span>
+    <span aria-hidden="true"> · </span>
+    <span>{{t:common.rightsReserved}}</span>
+  </div>
+</footer>

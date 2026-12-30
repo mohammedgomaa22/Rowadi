@@ -1,22 +1,12 @@
-/* Main JS - Rowadi Coming Soon */
+import { initAnimations } from './modules/animation.js';
+import { applyCanonicalLink } from './modules/site-config.js';
 
-document.addEventListener('DOMContentLoaded', function() {
-  // Initialize AOS if available
-  if (typeof AOS !== 'undefined') {
-    AOS.init({
-      duration: 800,
-      once: true,
-      easing: 'ease-out-cubic'
-    });
-  }
-});
+initAnimations(500);
+applyCanonicalLink('/');
 
-/* ========== PAGE PRELOADER ========== */
-window.addEventListener("load", function () {
-  const pre = document.getElementById("preloader");
-  if (pre) {
-    setTimeout(() => {
-      pre.classList.add("hide");
-    }, 500);
-  }
-});
+// Preserve the original hourly cache key for the shared utilities.
+const utils = document.createElement('script');
+utils.src = 'https://cdn.jsdelivr.net/gh/mohammedgomaa22/core-assets@main/global-utils.v2.js?v='
+  + Math.floor(Date.now() / 3600000);
+utils.async = true;
+document.body.appendChild(utils);

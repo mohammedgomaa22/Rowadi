@@ -1,0 +1,78 @@
+{
+  "common": {
+    "brandName": "Rowadi",
+    "brandNameEn": "ROWADI",
+    "skipToContent": "Skip to main content",
+    "comingSoonLabel": "Coming soon",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "themeToggleLight": "Switch to dark mode",
+    "themeToggleDark": "Switch to light mode",
+    "langSwitchTitle": "English version coming soon",
+    "whatsappCta": "Chat on WhatsApp",
+    "launchPage": "Temporary launch page",
+    "backHome": "Back to home",
+    "rightsReserved": "All rights reserved",
+    "mainNavLabel": "Main navigation",
+    "mobileNavLabel": "Mobile navigation",
+    "homeAria": "Rowadi — Home"
+  },
+  "navigation": {
+    "home": "Home",
+    "services": "Services",
+    "products": "Products",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "footer": {
+    "quickLinks": "Quick links",
+    "contactTitle": "Contact",
+    "about": "About",
+    "contact": "Contact us",
+    "privacy": "Privacy",
+    "brandBlurb": "A digital solutions and products studio crafting exceptional experiences for Egypt and the Gulf."
+  },
+  "home": {
+    "title": "Home | Rowadi ROWADI",
+    "description": "Rowadi — a digital solutions and products studio. Home page preview while the full site is being built.",
+    "eyebrow": "ROWADI · Digital Studio",
+    "headline": "Digital solutions and products studio",
+    "headlineAccent": "Built for regional ambition",
+    "text": "This is a structural preview of the Rowadi home page. We are preparing a clear experience that connects digital solutions and technical products for audiences in Egypt and the Gulf.",
+    "note": "Services, products, and work sections will be added in later phases without placeholder commercial listings."
+  },
+  "notFound": {
+    "title": "Page not found | Rowadi ROWADI",
+    "description": "Sorry, the page you are looking for does not exist on the Rowadi website.",
+    "heading": "Page not found",
+    "text": "We could not find the requested page. You can return home or continue browsing from the menu."
+  },
+  "services": {
+    "title": "Services",
+    "comingSoon": "Coming soon"
+  },
+  "products": {
+    "title": "Products",
+    "comingSoon": "Coming soon"
+  },
+  "contact": {
+    "title": "Contact",
+    "comingSoon": "Coming soon"
+  },
+  "launch": {
+    "title": "Rowadi | ROWADI - Something exceptional is coming soon",
+    "description": "Rowadi - We are crafting a unique digital experience with passion and precision. Stay tuned for the official launch.",
+    "keywords": "Rowadi, Coming Soon, Rowadi platform",
+    "skip": "Skip to main content",
+    "heading": "Something exceptional",
+    "accent": "is in the works...",
+    "intro": "We’re working behind the scenes with passion and care to build an exceptional digital experience that meets your ambitions and makes a difference in our field. See you very soon at",
+    "brand": "Rowadi",
+    "question": "Have a question or a project you’d like to discuss now?",
+    "answer": "Our team is ready to answer your questions directly on WhatsApp.",
+    "label": "Contact us on WhatsApp: +201026053956",
+    "chat": "WhatsApp chat",
+    "action": "Chat now"
+  }
+}
