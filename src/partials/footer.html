@@ -1,41 +1,54 @@
-<!-- Shared site footer (inlined at build/dev via Vite transformIndexHtml) -->
-<footer class="site-footer" data-site-footer>
-  <div class="site-footer__inner">
-    <div class="site-footer__brand">
-      <a class="site-logo" href="/home/" aria-label="{{t:common.homeAria}}">
-        <img src="/logo/logo.png" alt="{{t:common.brandName}} {{t:common.brandNameEn}}" width="180" height="79" decoding="async">
+<footer class="editorial-footer" data-site-footer>
+  <!-- footer-cta -->
+  <div class="footer-frame footer-main">
+    <div class="footer-brand">
+      <a class="footer-logo" href="/home/" aria-label="{{t:common.homeAria}}">
+        <img src="/logo/logo.png" alt="{{t:common.brandNameEn}}" width="180" height="79" loading="lazy" decoding="async">
       </a>
-      <p>{{t:footer.brandBlurb}}</p>
+      <p>{{t:footer.description}}</p>
+      <!-- footer-social -->
     </div>
-
-    <div>
-      <h2 class="site-footer__title">{{t:footer.quickLinks}}</h2>
-      <ul class="site-footer__links">
-        <li><a href="/home/">{{t:navigation.home}}</a></li>
-        <li><span class="is-disabled" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.services}}</span></li>
-        <li><span class="is-disabled" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.products}}</span></li>
-        <li><span class="is-disabled" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:navigation.work}}</span></li>
-      </ul>
+    <div class="footer-nav-grid">
+      <div class="footer-column">
+        <h2>{{t:footer.services}}</h2>
+        <ul>
+          <li><span role="link" aria-disabled="true" data-future-route="/services/web-development/" title="{{t:common.comingSoonLabel}}">{{t:studioNav.web}}</span></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/services/ecommerce/" title="{{t:common.comingSoonLabel}}">{{t:studioNav.commerce}}</span></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/services/app-development/" title="{{t:common.comingSoonLabel}}">{{t:studioNav.apps}}</span></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/services/maintenance-support/" title="{{t:common.comingSoonLabel}}">{{t:studioNav.support}}</span></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h2>{{t:footer.products}}</h2>
+        <ul>
+          <li><span role="link" aria-disabled="true" data-future-route="/products/salla-themes/" title="{{t:common.comingSoonLabel}}">{{t:studioNav.salla}}</span></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/products/domains/" title="{{t:common.comingSoonLabel}}">{{t:studioNav.domains}}</span></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/products/hosting/" title="{{t:common.comingSoonLabel}}">{{t:studioNav.hosting}}</span></li>
+          <li><span role="link" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:studioNav.templates}}</span></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h2>{{t:common.brandName}}</h2>
+        <ul>
+          <li><a href="/home/">{{t:navigation.home}}</a></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/work/" title="{{t:common.comingSoonLabel}}">{{t:studioNav.portfolio}}</span></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/about/" title="{{t:common.comingSoonLabel}}">{{t:studioNav.about}}</span></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/contact/" title="{{t:common.comingSoonLabel}}">{{t:studioNav.contact}}</span></li>
+        </ul>
+      </div>
     </div>
-
-    <div>
-      <h2 class="site-footer__title">{{t:footer.contactTitle}}</h2>
-      <ul class="site-footer__links">
-        <li><span class="is-disabled" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:footer.about}}</span></li>
-        <li><span class="is-disabled" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:footer.contact}}</span></li>
-        <li><span class="is-disabled" aria-disabled="true" title="{{t:common.comingSoonLabel}}">{{t:footer.privacy}}</span></li>
-        <li>
-          <a href="https://wa.me/201026053956" target="_blank" rel="noopener noreferrer" dir="ltr">
-            +20 102 605 3956
-          </a>
-        </li>
+    <div class="footer-column footer-contact">
+      <h2>{{t:footer.contactTitle}}</h2>
+      <ul>
+        <li><a href="tel:+201026053956"><i class="fa-solid fa-phone footer-contact__icon" aria-hidden="true"></i><span><strong>{{t:footer.phone}}</strong><bdi dir="ltr">+20 102 605 3956</bdi></span></a></li>
+        <li><a href="https://wa.me/201026053956" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp footer-contact__icon" aria-hidden="true"></i><span><strong>{{t:footer.whatsapp}}</strong><span>{{t:common.whatsappCta}}</span></span></a></li>
       </ul>
     </div>
   </div>
-
-  <div class="site-footer__copy">
-    <span dir="ltr">&copy; <span data-year></span> {{t:common.brandNameEn}}</span>
-    <span aria-hidden="true"> · </span>
-    <span>{{t:common.rightsReserved}}</span>
+  <p class="footer-frame footer-signature" aria-hidden="true" dir="ltr">{{t:common.brandNameEn}}</p>
+  <div class="footer-frame footer-legal">
+    <p><bdi dir="ltr">© <span data-year></span> ROWADI</bdi> — {{t:footer.rights}}</p>
+    <span role="link" aria-disabled="true" data-future-route="/privacy/" title="{{t:common.comingSoonLabel}}">{{t:footer.privacyPolicy}}</span>
+    <a class="footer-round footer-top" data-back-to-top href="#top" aria-label="{{t:footer.backToTop}}"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
   </div>
 </footer>

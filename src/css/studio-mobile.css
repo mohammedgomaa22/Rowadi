@@ -1,0 +1,154 @@
+.menu-strokes { position: relative; display: block; width: 20px; height: 20px; }
+.menu-strokes span {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 1px);
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .22s ease;
+}
+.menu-strokes span:first-child { transform: translateY(-3px); }
+.menu-strokes span:last-child { transform: translateY(3px); }
+.studio-menu[aria-expanded="true"] .menu-strokes span:first-child,
+.studio-drawer[open]:not([data-closing]) .studio-close .menu-strokes span:first-child { transform: rotate(45deg); }
+.studio-menu[aria-expanded="true"] .menu-strokes span:last-child,
+.studio-drawer[open]:not([data-closing]) .studio-close .menu-strokes span:last-child { transform: rotate(-45deg); }
+
+.studio-drawer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: radial-gradient(ellipse at 18% 0%, var(--mesh-gold), transparent 57%), var(--surface-page);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+.studio-drawer::backdrop { background: var(--surface-page); }
+html:has(.studio-drawer[open]) { overflow: hidden; }
+.studio-drawer__layout {
+  --drawer-gutter: clamp(1rem, 5vw, 3rem);
+  width: min(100%, 47rem);
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, auto) auto;
+  align-content: start;
+  margin-inline: auto;
+  padding-inline: max(var(--drawer-gutter), env(safe-area-inset-left), env(safe-area-inset-right));
+  padding-block: max(clamp(.7rem, 3.5dvh, 1.75rem), env(safe-area-inset-top)) max(1.3rem, env(safe-area-inset-bottom));
+}
+.studio-drawer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: .2rem .8rem;
+  border-block-end: 1px solid var(--border-accent);
+
+}
+.studio-drawer__top .studio-logo { border: 0; }
+.studio-drawer__top .studio-close { border-radius: 50%; padding: 0; }
+.studio-drawer__top .studio-logo img { height: clamp(2.3rem, 9vw, 3.15rem); }
+.studio-drawer .studio-nav {
+  display: block;
+  width: 100%;
+  margin-block: 0;
+  counter-reset: drawer-row;
+}
+.studio-drawer .studio-nav > * {
+  border-block-end: 1px solid var(--border-subtle);
+  counter-increment: drawer-row;
+}
+.studio-drawer .studio-nav :is(.studio-nav > a, .studio-nav > span, summary) {
+  width: 100%;
+  min-height: clamp(2.8rem, 6.5dvh, 4.15rem);
+  display: flex;
+  align-items: center;
+  gap: .72rem;
+  padding-block: .59rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.19rem, 4.8vw, 2.15rem);
+  line-height: 1.3;
+}
+.studio-drawer .studio-nav :is(.studio-nav > a, .studio-nav > span, summary)::before {
+  content: counter(drawer-row, decimal-leading-zero) / "";
+  color: var(--studio-gold-ink);
+  font: 700 .72rem/1 "Inter", sans-serif;
+  padding-inline-end: .45rem;
+  flex: 0 0 1.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.studio-drawer .studio-nav > a::after {
+  content: "";
+  width: .9rem;
+  height: .9rem;
+  margin-inline-start: auto;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.studio-drawer:dir(rtl) .studio-nav > a::after { rotate: 180deg; }
+.studio-drawer .studio-nav summary .studio-chevron { margin-inline-start: auto; }
+.studio-drawer .studio-nav [aria-current] { border-color: var(--border-accent); }
+.studio-drawer .studio-dropdown ul {
+  position: static;
+  width: auto;
+  max-width: none;
+  padding: .15rem 0 .6rem;
+  margin-inline-start: 2.36rem;
+  border: 0;
+  border-inline-start: 1px solid var(--border-accent);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.studio-drawer .studio-dropdown li span { padding: .54rem .8rem; }
+.studio-drawer [data-drawer-content] {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: .2rem;
+  padding-block: .65rem .68rem;
+}
+.studio-drawer__actions { padding-block-start: .7rem; border-block-start: 1px solid var(--border-accent); }
+.studio-drawer .studio-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .45rem; }
+.studio-drawer .studio-controls .studio-button { grid-column: 1 / -1; grid-row: 1; width: 100%; justify-content: space-between; }
+.studio-drawer .studio-controls .theme-toggle { font-size: .75rem; line-height: 1.28; }
+.studio-controls .drawer-theme-label { display: none; }
+.studio-drawer .theme-toggle[aria-pressed="false"] .drawer-theme-label--dark,
+.studio-drawer .theme-toggle[aria-pressed="true"] .drawer-theme-label--light { display: inline; }
+.studio-drawer .studio-nav > [aria-disabled] { color: var(--text-secondary); font-weight: 600; }
+.studio-drawer__descriptor {
+  padding-block-start: .7rem;
+  color: var(--text-secondary);
+  text-align: center;
+  font-size: .81rem;
+}
+@media (max-width: 1099px) {
+  .studio-bar { padding-block: .44rem; }
+  .studio-bar > .studio-logo img { height: 2.55rem; }
+  .studio-header[data-compact] .studio-bar > .studio-logo img { height: 2.32rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-drawer .studio-dropdown::details-content { transition-duration: .22s; }
+  @supports (interpolate-size: allow-keywords) {
+    .studio-drawer .studio-dropdown::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size .23s ease, opacity .18s ease, content-visibility .23s allow-discrete;
+    }
+    .studio-drawer .studio-dropdown[open]::details-content { block-size: auto; }
+  }
+}
+
+@media (max-height: 360px) {
+  .studio-drawer__layout { padding-block: max(.25rem, env(safe-area-inset-top)) max(.4rem, env(safe-area-inset-bottom)); }
+  .studio-drawer__top { padding-block: 0 .38rem; }
+  .studio-drawer__actions { padding-block-start: .38rem; }
+  .studio-drawer__descriptor { padding-block-start: .3rem; }
+}

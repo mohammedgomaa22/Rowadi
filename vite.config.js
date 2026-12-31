@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
+import { renderFooterSocial } from './scripts/footer-social.mjs';
 import { applyI18nToHtml, getBuildLocale } from './scripts/i18n.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -32,8 +33,13 @@ function htmlPartialsPlugin() {
         if (!html.includes('data-layout=')) return html;
 
         return html
+          .replace('<div data-layout="studio-header"></div>', () => readPartial('studio-header.html'))
           .replace(/<div\s+data-layout="header"\s*><\/div>/g, () => readPartial('header.html'))
-          .replace(/<div\s+data-layout="footer"\s*><\/div>/g, () => readPartial('footer.html'));
+          .replace(/<div data-layout="footer"( data-footer-cta)?><\/div>/g, (_placeholder, showCta) =>
+            readPartial('footer.html')
+              .replace('<!-- footer-cta -->', () => showCta ? readPartial('footer-cta.html') : '')
+              .replace('<!-- footer-social -->', () => renderFooterSocial())
+          );
       },
     },
   };

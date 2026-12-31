@@ -23,11 +23,12 @@ try {
         assert.equal(await page.locator('html').getAttribute('lang'), mode === 'en' ? 'en' : 'ar');
         for (const [width, height] of [[320,568],[375,812],[430,932],[768,1024],[900,700],[1024,768],[1440,900]]) {
           await page.setViewportSize({ width, height });
-          if (path && width < 900) {
+          if (path && width < (path === 'home/' ? 1100 : 900)) {
             const toggle = page.locator('[data-nav-toggle]');
             await toggle.click();
             assert.ok(await page.locator('#mobile-nav').isVisible());
-            await toggle.click();
+            if (path === 'home/') await page.locator('.studio-close').click();
+            else await toggle.click();
           }
           const clipped = await page.evaluate(() => {
             const nodes = document.querySelectorAll('main, main *, header *, footer *');
@@ -38,9 +39,12 @@ try {
           });
           if (clipped.length) failures.push([mode, path, width, clipped]);
           if (path) {
+            const insideDrawer = path === 'home/' && width < 1100;
+            if (insideDrawer) await page.locator('[data-nav-toggle]').click();
             const before = await page.locator('html').getAttribute('data-theme');
             await page.locator('[data-theme-toggle]').click();
             assert.notEqual(await page.locator('html').getAttribute('data-theme'), before);
+            if (insideDrawer) await page.locator('.studio-close').click();
           }
         }
         console.log(mode, path || '/', '7 sizes checked');

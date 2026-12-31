@@ -31,16 +31,33 @@
     "about": "About",
     "contact": "Contact us",
     "privacy": "Privacy",
-    "brandBlurb": "A digital solutions and products studio crafting exceptional experiences for Egypt and the Gulf."
+    "brandBlurb": "A digital solutions and products studio crafting exceptional experiences for Egypt and the Gulf.",
+    "ctaEyebrow": "Let's Start Your Next Project",
+    "ctaHeading": "Have an Idea?",
+    "ctaAccent": "Let's Talk.",
+    "description": "A digital solutions and products studio helping businesses across Egypt and the Gulf build their digital presence and develop their projects.",
+    "services": "Our Services",
+    "products": "Our Products",
+    "privacyPolicy": "Privacy Policy",
+    "rights": "All Rights Reserved.",
+    "phone": "Call Us",
+    "whatsapp": "WhatsApp",
+    "backToTop": "Back to Top",
+    "socialLabel": "Follow Rowadi"
   },
   "home": {
     "title": "Home | Rowadi ROWADI",
-    "description": "Rowadi — a digital solutions and products studio. Home page preview while the full site is being built.",
-    "eyebrow": "ROWADI · Digital Studio",
-    "headline": "Digital solutions and products studio",
-    "headlineAccent": "Built for regional ambition",
-    "text": "This is a structural preview of the Rowadi home page. We are preparing a clear experience that connects digital solutions and technical products for audiences in Egypt and the Gulf.",
-    "note": "Services, products, and work sections will be added in later phases without placeholder commercial listings."
+    "description": "We transform your ideas into integrated digital solutions, from websites and e-commerce stores to web and mobile applications, with ongoing technical support to help your business grow and evolve.",
+    "eyebrow": "Rowadi — Digital Solutions & Products",
+    "headline": "We Build Digital Solutions That",
+    "headlineAccent": "Grow With Your Business.",
+    "text": "We transform your ideas into integrated digital solutions, from websites and e-commerce stores to web and mobile applications, with ongoing technical support to help your business grow and evolve.",
+    "start": "Start Your Project",
+    "explore": "Explore Our Services",
+    "value1": "Tailored Technology Solutions.",
+    "value2": "Integrated Digital Experiences.",
+    "value3": "Built for Growth and Scalability.",
+    "value4": "Ongoing Technical Support."
   },
   "notFound": {
     "title": "Page not found | Rowadi ROWADI",
@@ -74,5 +91,23 @@
     "label": "Contact us on WhatsApp: +201026053956",
     "chat": "WhatsApp chat",
     "action": "Chat now"
+  },
+  "studioNav": {
+    "portfolio": "Portfolio",
+    "about": "About Us",
+    "contact": "Contact Us",
+    "quote": "Request a Quote",
+    "allServices": "All Services",
+    "web": "Website Development",
+    "commerce": "E-commerce Development",
+    "apps": "Web & Mobile App Development",
+    "support": "Maintenance & Technical Support",
+    "allProducts": "All Products",
+    "salla": "Salla Themes",
+    "domains": "Domain Names",
+    "hosting": "Web Hosting",
+    "templates": "Digital Templates — Coming Soon",
+    "language": "العربية",
+    "languageLabel": "Switching to Arabic is currently unavailable"
   }
 }
