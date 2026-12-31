@@ -1,0 +1,63 @@
+{
+  "common": {
+    "skipToContent": "تخطي إلى المحتوى الرئيسي",
+    "comingSoonLabel": "قريبًا",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "themeToggleLight": "التبديل إلى الوضع الداكن",
+    "themeToggleDark": "التبديل إلى الوضع الفاتح",
+    "langSwitchTitle": "النسخة الإنجليزية قريبًا",
+    "whatsappCta": "تواصل عبر واتساب",
+    "launchPage": "صفحة الإطلاق المؤقتة",
+    "backHome": "العودة للرئيسية",
+    "rightsReserved": "جميع الحقوق محفوظة",
+    "mainNavLabel": "التنقل الرئيسي",
+    "mobileNavLabel": "التنقل للجوال",
+    "homeAria": "روادي — الصفحة الرئيسية"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "services": "الخدمات",
+    "products": "المنتجات",
+    "work": "الأعمال",
+    "about": "من نحن",
+    "contact": "تواصل"
+  },
+  "footer": {
+    "quickLinks": "روابط سريعة",
+    "contactTitle": "التواصل",
+    "about": "من نحن",
+    "contact": "تواصل معنا",
+    "privacy": "الخصوصية",
+    "services": "خدماتنا",
+    "products": "منتجاتنا",
+    "privacyPolicy": "سياسة الخصوصية",
+    "rights": "جميع الحقوق محفوظة.",
+    "phone": "اتصل بنا",
+    "whatsapp": "واتساب",
+    "backToTop": "العودة إلى أعلى الصفحة",
+    "socialLabel": "تابع روادي"
+  },
+  "studioNav": {
+    "portfolio": "أعمالنا",
+    "about": "من نحن",
+    "contact": "تواصل معنا",
+    "quote": "اطلب عرض سعر",
+    "allServices": "جميع الخدمات",
+    "allProducts": "جميع المنتجات",
+    "language": "EN",
+    "languageLabel": "التبديل إلى الإنجليزية غير متاح حاليًا",
+    "templates": "القوالب الرقمية — قريبًا"
+  },
+  "homeServices": {
+    "explore": "اكتشف الخدمة",
+    "exploreAll": "استكشف جميع خدماتنا",
+    "jump": "انتقل إلى إحدى الخدمات"
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة | روادي ROWADI",
+    "description": "عذرًا، الصفحة التي تبحث عنها غير موجودة في موقع روادي.",
+    "heading": "الصفحة غير موجودة",
+    "text": "تعذّر العثور على الصفحة المطلوبة. يمكنك العودة إلى الصفحة الرئيسية أو متابعة التصفح من القائمة."
+  }
+}

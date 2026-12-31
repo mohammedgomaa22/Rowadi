@@ -1,0 +1,75 @@
+{
+  "defaultLocale": "ar",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "brandMark": "ROWADI",
+  "contact": {
+    "phone": "+201026053956",
+    "whatsapp": "https://wa.me/201026053956"
+  },
+  "social": {},
+  "tracking": {
+    "ga4": {
+      "enabled": false
+    },
+    "gtm": {
+      "enabled": false
+    },
+    "searchConsole": {
+      "enabled": false
+    },
+    "metaPixel": {
+      "enabled": false
+    }
+  },
+  "translations": {
+    "ar": {
+      "brand": "روادي",
+      "description": "استوديو للحلول والمنتجات الرقمية، نساعد أصحاب الأعمال في مصر والخليج على بناء حضور رقمي وتطوير مشاريعهم.",
+      "footer": {
+        "brandBlurb": "استوديو حلول ومنتجات رقمية يصوغ تجارب استثنائية للأسواق في مصر والخليج.",
+        "ctaEyebrow": "لنبدأ مشروعك القادم",
+        "ctaHeading": "لديك فكرة؟",
+        "ctaAccent": "لنتحدث عنها."
+      },
+      "technologies": {
+        "custom": "برمجة خاصة",
+        "wordpress": "WordPress",
+        "woo": "WooCommerce",
+        "salla": "سلة",
+        "zid": "زد",
+        "web": "تطبيقات الويب",
+        "android": "Android",
+        "ios": "iOS",
+        "maintenance": "الصيانة",
+        "technical": "الدعم الفني"
+      },
+      "seo": {}
+    },
+    "en": {
+      "brand": "Rowadi",
+      "description": "A digital solutions and products studio helping businesses across Egypt and the Gulf build their digital presence and develop their projects.",
+      "footer": {
+        "brandBlurb": "A digital solutions and products studio crafting exceptional experiences for Egypt and the Gulf.",
+        "ctaEyebrow": "Let's Start Your Next Project",
+        "ctaHeading": "Have an Idea?",
+        "ctaAccent": "Let's Talk."
+      },
+      "technologies": {
+        "custom": "Custom Development",
+        "wordpress": "WordPress",
+        "woo": "WooCommerce",
+        "salla": "Salla",
+        "zid": "Zid",
+        "web": "Web Applications",
+        "android": "Android",
+        "ios": "iOS",
+        "maintenance": "Maintenance",
+        "technical": "Technical Support"
+      },
+      "seo": {}
+    }
+  }
+}

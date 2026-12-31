@@ -1,0 +1,63 @@
+{
+  "common": {
+    "skipToContent": "Skip to main content",
+    "comingSoonLabel": "Coming soon",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "themeToggleLight": "Switch to dark mode",
+    "themeToggleDark": "Switch to light mode",
+    "langSwitchTitle": "English version coming soon",
+    "whatsappCta": "Chat on WhatsApp",
+    "launchPage": "Temporary launch page",
+    "backHome": "Back to home",
+    "rightsReserved": "All rights reserved",
+    "mainNavLabel": "Main navigation",
+    "mobileNavLabel": "Mobile navigation",
+    "homeAria": "Rowadi — Home"
+  },
+  "navigation": {
+    "home": "Home",
+    "services": "Services",
+    "products": "Products",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "footer": {
+    "quickLinks": "Quick links",
+    "contactTitle": "Contact",
+    "about": "About",
+    "contact": "Contact us",
+    "privacy": "Privacy",
+    "services": "Our Services",
+    "products": "Our Products",
+    "privacyPolicy": "Privacy Policy",
+    "rights": "All Rights Reserved.",
+    "phone": "Call Us",
+    "whatsapp": "WhatsApp",
+    "backToTop": "Back to Top",
+    "socialLabel": "Follow Rowadi"
+  },
+  "studioNav": {
+    "portfolio": "Portfolio",
+    "about": "About Us",
+    "contact": "Contact Us",
+    "quote": "Request a Quote",
+    "allServices": "All Services",
+    "allProducts": "All Products",
+    "language": "العربية",
+    "languageLabel": "Switching to Arabic is currently unavailable",
+    "templates": "Digital Templates — Coming Soon"
+  },
+  "homeServices": {
+    "explore": "Explore Service",
+    "exploreAll": "Explore All Our Services",
+    "jump": "Jump to a service"
+  },
+  "notFound": {
+    "title": "Page not found | Rowadi ROWADI",
+    "description": "Sorry, the page you are looking for does not exist on the Rowadi website.",
+    "heading": "Page not found",
+    "text": "We could not find the requested page. You can return home or continue browsing from the menu."
+  }
+}

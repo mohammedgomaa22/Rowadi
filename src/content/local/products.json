@@ -1,0 +1,80 @@
+[
+  {
+    "id": "prod-01",
+    "type": "salla-themes",
+    "availability": "available",
+    "media": [],
+    "translations": {
+      "ar": {
+        "status": "draft",
+        "name": "ثيمات سلة",
+        "slug": "salla-themes",
+        "seo": {}
+      },
+      "en": {
+        "status": "draft",
+        "name": "Salla Themes",
+        "slug": "salla-themes",
+        "seo": {}
+      }
+    }
+  },
+  {
+    "id": "prod-02",
+    "type": "domains",
+    "availability": "available",
+    "media": [],
+    "translations": {
+      "ar": {
+        "status": "draft",
+        "name": "أسماء النطاقات",
+        "slug": "domains",
+        "seo": {}
+      },
+      "en": {
+        "status": "draft",
+        "name": "Domain Names",
+        "slug": "domains",
+        "seo": {}
+      }
+    }
+  },
+  {
+    "id": "prod-03",
+    "type": "hosting",
+    "availability": "available",
+    "media": [],
+    "translations": {
+      "ar": {
+        "status": "draft",
+        "name": "استضافة المواقع",
+        "slug": "hosting",
+        "seo": {}
+      },
+      "en": {
+        "status": "draft",
+        "name": "Web Hosting",
+        "slug": "hosting",
+        "seo": {}
+      }
+    }
+  },
+  {
+    "id": "prod-04",
+    "type": "digital-templates",
+    "availability": "coming-soon",
+    "media": [],
+    "translations": {
+      "ar": {
+        "status": "draft",
+        "name": "القوالب الرقمية",
+        "seo": {}
+      },
+      "en": {
+        "status": "draft",
+        "name": "Digital Templates",
+        "seo": {}
+      }
+    }
+  }
+]

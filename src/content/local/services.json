@@ -1,0 +1,109 @@
+[
+  {
+    "id": "svc-01",
+    "key": "web-development",
+    "order": 1,
+    "artwork": "website",
+    "technologies": [
+      "custom",
+      "wordpress"
+    ],
+    "translations": {
+      "ar": {
+        "status": "published",
+        "title": "تطوير المواقع الإلكترونية",
+        "summary": "نصمم ونطور مواقع إلكترونية احترافية تعكس هوية أعمالك، باستخدام البرمجة الخاصة أو WordPress، وفق احتياجات مشروعك.",
+        "slug": "web-development",
+        "seo": {}
+      },
+      "en": {
+        "status": "published",
+        "title": "Website Development",
+        "summary": "We design and develop professional websites that reflect your brand identity, using custom development or WordPress according to your project's requirements.",
+        "slug": "web-development",
+        "seo": {}
+      }
+    }
+  },
+  {
+    "id": "svc-02",
+    "key": "ecommerce",
+    "order": 2,
+    "artwork": "commerce",
+    "technologies": [
+      "custom",
+      "woo",
+      "salla",
+      "zid"
+    ],
+    "translations": {
+      "ar": {
+        "status": "published",
+        "title": "تطوير المتاجر الإلكترونية",
+        "summary": "نساعدك على إطلاق متجرك الإلكتروني وتطوير تجربة تسوق متكاملة، باستخدام المنصة المناسبة لطبيعة تجارتك.",
+        "slug": "ecommerce",
+        "seo": {}
+      },
+      "en": {
+        "status": "published",
+        "title": "E-commerce Development",
+        "summary": "We help you launch your online store and create an integrated shopping experience using the platform that best suits your business.",
+        "slug": "ecommerce",
+        "seo": {}
+      }
+    }
+  },
+  {
+    "id": "svc-03",
+    "key": "app-development",
+    "order": 3,
+    "artwork": "apps",
+    "technologies": [
+      "web",
+      "android",
+      "ios"
+    ],
+    "translations": {
+      "ar": {
+        "status": "published",
+        "title": "تطوير تطبيقات الويب والموبايل",
+        "summary": "نحوّل أفكارك إلى تطبيقات عملية وسهلة الاستخدام، مصممة لتلبية احتياجات المستخدمين وأهداف أعمالك.",
+        "slug": "app-development",
+        "seo": {}
+      },
+      "en": {
+        "status": "published",
+        "title": "Web & Mobile App Development",
+        "summary": "We turn your ideas into practical, user-friendly applications designed to meet user needs and support your business goals.",
+        "slug": "app-development",
+        "seo": {}
+      }
+    }
+  },
+  {
+    "id": "svc-04",
+    "key": "maintenance-support",
+    "order": 4,
+    "artwork": "support",
+    "technologies": [
+      "maintenance",
+      "technical"
+    ],
+    "translations": {
+      "ar": {
+        "status": "published",
+        "title": "الصيانة والدعم الفني",
+        "summary": "حافظ على استقرار مشروعك الرقمي من خلال خدمات الصيانة والتحديثات ومعالجة المشكلات التقنية وباقات الدعم الدوري.",
+        "slug": "maintenance-support",
+        "seo": {}
+      },
+      "en": {
+        "status": "published",
+        "title": "Maintenance & Technical Support",
+        "summary": "Keep your digital project stable with maintenance, updates, technical issue resolution, and ongoing support packages.",
+        "slug": "maintenance-support",
+        "seo": {}
+      }
+    }
+  }
+]

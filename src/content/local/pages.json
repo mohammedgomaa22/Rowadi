@@ -1,0 +1,56 @@
+[
+  {
+    "id": "page-01",
+    "key": "home",
+    "translations": {
+      "ar": {
+        "status": "published",
+        "title": "الرئيسية | روادي ROWADI",
+        "description": "نحوّل أفكارك إلى حلول رقمية متكاملة، من المواقع والمتاجر الإلكترونية إلى تطبيقات الويب والموبايل، مع دعم فني يساعدك على تطوير أعمالك واستمرارها.",
+        "hero": {
+          "eyebrow": "روادي للحلول والمنتجات الرقمية",
+          "headline": "نبني حلولًا رقمية",
+          "headlineAccent": "تنمو مع أعمالك.",
+          "text": "نحوّل أفكارك إلى حلول رقمية متكاملة، من المواقع والمتاجر الإلكترونية إلى تطبيقات الويب والموبايل، مع دعم فني يساعدك على تطوير أعمالك واستمرارها.",
+          "start": "ابدأ مشروعك",
+          "explore": "استكشف خدماتنا",
+          "value1": "حلول تقنية مخصصة.",
+          "value2": "تجارب رقمية متكاملة.",
+          "value3": "قابلية للتطوير والنمو.",
+          "value4": "دعم فني مستمر."
+        },
+        "services": {
+          "eyebrow": "خدماتنا",
+          "heading": "حلول رقمية متكاملة",
+          "accent": "لكل مرحلة من نمو أعمالك.",
+          "description": "نقدم مجموعة من الخدمات التقنية التي تساعدك على إطلاق مشروعك الرقمي، وتطوير أعمالك الحالية، وبناء حلول تتناسب مع احتياجاتك وأهدافك."
+        },
+        "seo": {}
+      },
+      "en": {
+        "status": "published",
+        "title": "Home | Rowadi ROWADI",
+        "description": "We transform your ideas into integrated digital solutions, from websites and e-commerce stores to web and mobile applications, with ongoing technical support to help your business grow and evolve.",
+        "hero": {
+          "eyebrow": "Rowadi — Digital Solutions & Products",
+          "headline": "We Build Digital Solutions That",
+          "headlineAccent": "Grow With Your Business.",
+          "text": "We transform your ideas into integrated digital solutions, from websites and e-commerce stores to web and mobile applications, with ongoing technical support to help your business grow and evolve.",
+          "start": "Start Your Project",
+          "explore": "Explore Our Services",
+          "value1": "Tailored Technology Solutions.",
+          "value2": "Integrated Digital Experiences.",
+          "value3": "Built for Growth and Scalability.",
+          "value4": "Ongoing Technical Support."
+        },
+        "services": {
+          "eyebrow": "Our Services",
+          "heading": "Integrated Digital Solutions",
+          "accent": "for Every Stage of Your Business Growth.",
+          "description": "We provide a range of technology services to help you launch your digital project, develop your existing business, and build solutions tailored to your needs and goals."
+        },
+        "seo": {}
+      }
+    }
+  }
+]
