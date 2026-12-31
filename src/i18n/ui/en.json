@@ -47,7 +47,10 @@
     "allProducts": "All Products",
     "language": "العربية",
     "languageLabel": "Switching to Arabic is currently unavailable",
-    "templates": "Digital Templates — Coming Soon"
+    "templates": "Digital Templates — Coming Soon",
+    "salla": "Salla Themes",
+    "domains": "Domain Names",
+    "hosting": "Web Hosting"
   },
   "homeServices": {
     "explore": "Explore Service",

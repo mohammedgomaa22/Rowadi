@@ -2,6 +2,7 @@
 Build a bilingual marketing and lead-generation site for a digital studio serving Egypt and Gulf markets. Preserve approved copy, design, accessibility and behavior. Keep code comments in English.
 
 ## Boundaries
+- Completed through 00.03 (build-time provider). 00.04 is pending owner approval. Run node scripts/test-provider.mjs with the content checks. Keep src/lib/content/provider.mjs out of browser code.
 - Work only on the phase authorized by the owner. Never install dependencies, migrate frameworks, redesign, commit or push without explicit approval. Preserve unrelated user edits.
 - Do not modify Coming Soon (/), its assets or behavior, original logo or favicon. Protect the approved desktop header, mobile drawer, hero, Three.js artwork, services, footer, both themes and reduced motion. Test shared CSS changes against launch.
 - Today Vite MPA serves /, /home/ and /404.html with separate dist and dist-en. README describes current commands. Older Cursor notes about runtime database reads and site.js on home are obsolete.

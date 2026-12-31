@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 
 const locales = ['ar', 'en'];
+export const availability = Object.freeze(['available','coming-soon','unavailable']);
+export const isId = value => typeof value === 'string' && /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(value);
+export const isSlug = value => typeof value === 'string' && value === value.normalize('NFC').toLowerCase() &&
+  /^[\p{L}\p{N}]+(-[\p{L}\p{N}]+)*$/u.test(value) && !['category','page','tag','author'].includes(value);
 const tracking = {
   ga4: /^G-[A-Z0-9]+$/,
   gtm: /^GTM-[A-Z0-9]+$/,
@@ -72,6 +76,24 @@ function pricing(value) {
   else assert(!('interval' in value), 'Unexpected interval');
 }
 
+export function validateUI(ui) {
+  object(ui, locales);
+  const groups = ['common','navigation','footer','studioNav','homeServices','notFound'];
+  for (const locale of locales) {
+    const dictionary = ui[locale];
+    object(dictionary, groups);
+    for (const group of groups) {
+      const messages = dictionary[group];
+      assert(messages && typeof messages === 'object' && !Array.isArray(messages), 'Missing UI group ' + group);
+      const keys = Object.keys(messages).sort();
+      assert(keys.length, 'Empty UI group ' + group);
+      assert.deepEqual(keys, Object.keys(ui.ar[group]).sort(), 'UI key mismatch in ' + group);
+      for (const key of keys) text(messages[key], locale + '.' + group + '.' + key);
+    }
+    for (const key of ['salla','domains','hosting','templates']) text(dictionary.studioNav[key], key);
+  }
+}
+
 export function validateSettings(site) {
   fields(site, 'brandMark', '', ['defaultLocale','locales','contact','social','tracking','translations']);
   assert.equal(site.defaultLocale, 'ar');
@@ -133,10 +155,11 @@ export function validateEntities(data) {
   const slugs = new Set();
   for (const [kind, model] of Object.entries(models)) {
     const keys = new Set();
+    assert(Array.isArray(data[kind]), 'Expected collection: ' + kind);
     list(data[kind], entity => {
       object(entity, ['id','translations', ...(model.shared ?? [])]);
       const {id, translations} = entity;
-      assert(typeof id === 'string' && /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id) && !ids.has(id), 'Invalid or duplicate ID');
+      assert(isId(id) && !ids.has(id), 'Invalid or duplicate ID');
       ids.add(id);
       object(translations, locales);
       assert(Object.keys(translations).length, 'Missing translations');
@@ -146,7 +169,7 @@ export function validateEntities(data) {
         keys.add(entity.key);
         if (kind === 'pages') assert.equal(entity.key, 'home');
         else {
-          assert(Object.hasOwn(artwork, entity.key) && artwork[entity.key] === entity.artwork, 'Invalid artwork or service');
+          assert(isId(entity.key) && Object.hasOwn(artwork, entity.key) && artwork[entity.key] === entity.artwork, 'Invalid artwork or service');
           assert(entity.technologies?.length, 'Missing technologies');
           list(entity.technologies, key => assert(technologies.split(' ').includes(key), 'Unknown technology'));
           assert.equal(new Set(entity.technologies).size, entity.technologies.length, 'Duplicate technology');
@@ -154,7 +177,7 @@ export function validateEntities(data) {
       }
       if (kind === 'products') assert(['salla-themes','domains','hosting','digital-templates'].includes(entity.type), 'Invalid type');
       if (model.shared?.includes('order')) positive(entity.order);
-      if (model.shared?.includes('availability')) assert(['available','coming-soon','unavailable'].includes(entity.availability), 'Invalid availability');
+      if (model.shared?.includes('availability')) assert(availability.includes(entity.availability), 'Invalid availability');
       if ('pricing' in entity || (kind === 'packages' && published)) pricing(entity.pricing);
       if ('url' in entity) https(entity.url);
       if (kind === 'projects') {
@@ -175,8 +198,7 @@ export function validateEntities(data) {
           if ('slug' in copy) {
             const slug = copy.slug;
             const unique = [kind,locale,slug].join('/');
-            assert(slug === slug.normalize('NFC').toLowerCase() && /^[\p{L}\p{N}]+(-[\p{L}\p{N}]+)*$/u.test(slug) &&
-              !['category','page','tag','author'].includes(slug) && !slugs.has(unique), 'Invalid or duplicate slug');
+            assert(isSlug(slug) && !slugs.has(unique), 'Invalid or duplicate slug');
             slugs.add(unique);
           }
           if (kind === 'pages') {

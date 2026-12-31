@@ -1,10 +1,10 @@
-# Rowadi content contracts · 00.02
+# Rowadi content contracts and provider · 00.03
 
 Run `node scripts/test-content.mjs` at the repository root. The executable contracts in `src/lib/content/contracts.mjs` operate on supplied objects only. Tests read local files. Nothing imports these records into public pages yet.
 
 ## Ownership and transition
 
-Vite still owns the live output through `src/locales`, `src/social-links.json`, HTML and partials. The local records and UI dictionaries are a verified copy for handover. Keep changes synchronized until 00.03 introduces a provider and 00.04 moves each consumer to Astro. Remove redundant keys and parity checks only after the final consumer moves and output is verified. Keep the launch dictionary and launch assets isolated. Leave unused legacy services/products/contact placeholders behind.
+Vite still owns the live output through `src/locales`, `src/social-links.json`, HTML and partials. Keep changes synchronized until 00.04 moves each consumer to Astro. Remove redundant keys and parity checks only after the final consumer moves and output is verified. Keep the launch dictionary and launch assets isolated. Leave unused legacy services/products/contact placeholders behind.
 
 - Developer UI in `src/i18n/ui/{ar,en}.json` holds controls, accessibility, fixed menu labels, footer labels, service actions and 404 messages including its existing metadata. Add loading, validation, pagination and other controls when their approved copy exists.
 - Shared editorial data in `src/content/local` includes only public business information. No customer inquiries, credentials, deployment origin or hooks. The same catalog serves Egypt and Gulf markets. Currency never follows UI language automatically.
@@ -43,7 +43,56 @@ Use a small portable array of plain text blocks for article bodies. Initial type
 - SEO fields are optional title, description, canonical (approved HTTPS exception only), robots (index/noindex paired with follow/nofollow), ogTitle, ogDescription and image (media contract). Prefer localized overrides, then entity title/name and description/summary/excerpt, then localized site defaults and brand/description. OG falls back to resolved text and global image. Omit missing images. Generate self canonical from configured origin and path by default. Environment restrictions override editorial indexing. Keep 404 and previews out of search.
 - In 00.05 generate static head tags, language links, sitemap of indexable canonical URLs, robots.txt, redirects and structured data from validated page content. Do not store arbitrary JSON-LD.
 - Tracking entries are ga4 (G- identifier), gtm (GTM- container), searchConsole (verification token only), metaPixel (numeric string). Each requires boolean enabled. An ID is mandatory when enabled. Syntax checks do not prove ownership. All are disabled. Later restrict provider code to developer templates, verify consent and market privacy requirements, and prevent duplicate tags through GTM. Search verification belongs in static metadata.
-- 00.03 should validate complete local inputs and references, expose published localized records and fail clearly on errors. This layer does no fetching, route generation or publishing.
+
+## Build-time content provider
+
+From the repository root run `node scripts/test-provider.mjs` as well as the compatibility tests. Only import this API in Node build code. Vite pages and browser modules remain independent.
+
+```js
+import { createContentProvider } from './src/lib/content/provider.mjs';
+const content = await createContentProvider();
+const home = content.getPageContent('home', 'ar');
+const services = content.getServices('en');
+const menu = content.getUIDictionary('ar').studioNav;
+```
+
+- `src/lib/content/local.mjs` reads the nine JSON files listed above under `src/content/local/` and both `src/i18n/ui/` dictionaries once per initialization. Paths resolve against the module. Missing or malformed inputs throw with the file path. Empty arrays are valid.
+- `src/lib/content/contracts.mjs` validates the complete input including relationships, translated fields, dates, media, pricing, SEO, tracking, UI key parity and redirect definitions.
+- `src/lib/content/provider.mjs` clones the input, validates before exposure, selects published records per locale and indexes slugs and published language relationships. Each record combines shared and translated fields without a translations bag. Nested media and SEO images have localized alt and optional caption. Records and shared arrays are deeply frozen. Filtered lists are independent arrays. Copy before editing.
+- `scripts/test-provider.mjs` tests real inputs, temporary files and alternate in-memory data. No fixture enters the production catalog.
+
+### Query reference
+
+Every locale argument requires exactly ar or en, including Arabic. There is no fallback. Missing or unpublished single records return null. Empty lists return []. Arguments with invalid IDs, slugs, locales, filters or pagination throw TypeError. Options are optional plain objects. Use nonnegative safe integers for offset and limit. IDs and page keys follow the identifier syntax above. Slugs follow the routing rules above.
+
+| Call on content | Result or example |
+| --- | --- |
+| getSiteSettings(locale) | Shared configuration plus localized brand, footer, technologies and SEO. getSiteSettings('ar').brand is روادي |
+| getUIDictionary(locale) | UI groups only. getUIDictionary('en').common.openMenu is Open menu |
+| getPageContent(key, locale) | getPageContent('home','en') returns the page with hero and services |
+| getServices(locale) | getServices('ar') returns four records in editorial order |
+| getServiceById(id, locale) | getServiceById('svc-01','en').title is Website Development |
+| getServiceBySlug(slug, locale) | getServiceBySlug('web-development','ar').id is svc-01 |
+| getPackages(locale, {serviceId}) | getPackages('ar',{serviceId:'svc-04'}) selects support packages |
+| getProducts(locale, {availability}) | getProducts('en',{availability:'available'}) currently returns [] even though three types are commercially available |
+| getProductBySlug(slug, locale) | getProductBySlug('domains','en') currently returns null |
+| getProjects(locale, {serviceId}) | getProjects('ar',{serviceId:'svc-01'}) includes projects linked to this service |
+| getBlogPosts(locale, {categoryId, offset, limit}) | getBlogPosts('ar',{offset:0,limit:10}) takes up to ten newest posts. Category selection precedes slicing. Zero limit returns [] |
+| getBlogPostBySlug(slug, locale) | getBlogPostBySlug('example','ar') currently returns null |
+| getBlogCategories(locale) | getBlogCategories('ar') returns published categories |
+| getBlogCategoryBySlug(slug, locale) | getBlogCategoryBySlug('example','en') currently returns null |
+| getRedirects() | Enabled records only in source order |
+| getTranslations(id) | getTranslations('svc-01') returns [{locale:'ar',slug:'web-development'}, {locale:'en',slug:'web-development'}]. Slug is null for a published page without a slug |
+
+Services and packages use ascending order. Posts use descending publication date. Break ties and order other entity lists by stable ID in code unit order. Translation lists follow ar then en. Missing IDs and all-draft entities yield no language entries. These are relationships only. Generating URLs requires a real destination in 00.05.
+
+### Lifecycle and migration
+
+In 00.04 initialize once in a shared Astro build module and await the same promise from templates and build functions in that module graph. Separate workers may initialize independently. Reinitialize after edits or on a fresh build. A failed initialization rejects the promise and must abort the build. No persistent cache or automatic retry with older content. Keep files unchanged during a build since local reads are not transactional.
+
+Use studioNav.salla, domains, hosting and templates from the UI dictionary for both fixed menus. These labels are approved independently of product drafts. Keep unavailable links disabled until a published translation and a generated destination both exist. Never read raw draft records for navigation. Preserve the complete templates label including the coming-soon suffix.
+
+The optional trusted loader passed to createContentProvider(load) must return plain JSON data or a promise resolving to {settings, ui, entities, redirects}. Entities contains pages, services, packages, products, projects, posts and categories arrays. A future server-side Supabase loader must map a consistent release to the same input, keep UI developer-managed, and reject incomplete reads. It cannot replace the provider validation step. Never send raw input, filesystem modules or secrets to a browser. This layer does no HTML escaping, rendering, route generation, external asset checks or publishing.
 
 ## Preservation baseline
 
