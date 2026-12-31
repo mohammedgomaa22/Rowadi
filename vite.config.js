@@ -34,6 +34,7 @@ function htmlPartialsPlugin() {
 
         return html
           .replace('<div data-layout="studio-header"></div>', () => readPartial('studio-header.html'))
+          .replace('<div data-layout="home-services"></div>', () => readPartial('home-services.html'))
           .replace(/<div\s+data-layout="header"\s*><\/div>/g, () => readPartial('header.html'))
           .replace(/<div data-layout="footer"( data-footer-cta)?><\/div>/g, (_placeholder, showCta) =>
             readPartial('footer.html')

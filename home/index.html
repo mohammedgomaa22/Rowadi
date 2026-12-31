@@ -24,7 +24,7 @@
           <p class="hero-description" data-reveal>{{t:home.text}}</p>
           <div class="hero-actions" data-reveal>
             <span class="studio-button studio-button--gold" role="link" aria-disabled="true" data-future-route="/contact/" title="{{t:common.comingSoonLabel}}">{{t:home.start}}<i class="fa-solid fa-arrow-right studio-arrow" aria-hidden="true"></i></span>
-            <span class="studio-button studio-button--outline" role="link" aria-disabled="true" data-future-route="/services/" title="{{t:common.comingSoonLabel}}">{{t:home.explore}}<i class="fa-solid fa-arrow-right studio-arrow" aria-hidden="true"></i></span>
+            <a class="studio-button studio-button--outline" href="#services">{{t:home.explore}}<i class="fa-solid fa-arrow-right studio-arrow" aria-hidden="true"></i></a>
           </div>
           <ul class="hero-values" data-reveal>
             <li><i class="fa-solid fa-sliders" aria-hidden="true"></i>{{t:home.value1}}</li><li><i class="fa-solid fa-layer-group" aria-hidden="true"></i>{{t:home.value2}}</li>
@@ -36,6 +36,7 @@
           <div class="hero-fallback"><i></i><i></i><i></i><b></b></div>
         </div>
       </section>
+      <div data-layout="home-services"></div>
     </main>
     <div data-layout="footer" data-footer-cta></div>
   </div>

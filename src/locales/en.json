@@ -109,5 +109,28 @@
     "templates": "Digital Templates — Coming Soon",
     "language": "العربية",
     "languageLabel": "Switching to Arabic is currently unavailable"
+  },
+  "homeServices": {
+    "eyebrow": "Our Services",
+    "heading": "Integrated Digital Solutions",
+    "accent": "for Every Stage of Your Business Growth.",
+    "description": "We provide a range of technology services to help you launch your digital project, develop your existing business, and build solutions tailored to your needs and goals.",
+    "explore": "Explore Service",
+    "exploreAll": "Explore All Our Services",
+    "jump": "Jump to a service",
+    "websiteCopy": "We design and develop professional websites that reflect your brand identity, using custom development or WordPress according to your project's requirements.",
+    "commerceCopy": "We help you launch your online store and create an integrated shopping experience using the platform that best suits your business.",
+    "appsCopy": "We turn your ideas into practical, user-friendly applications designed to meet user needs and support your business goals.",
+    "supportCopy": "Keep your digital project stable with maintenance, updates, technical issue resolution, and ongoing support packages.",
+    "custom": "Custom Development",
+    "wordpress": "WordPress",
+    "woo": "WooCommerce",
+    "salla": "Salla",
+    "zid": "Zid",
+    "web": "Web Applications",
+    "android": "Android",
+    "ios": "iOS",
+    "maintenance": "Maintenance",
+    "technical": "Technical Support"
   }
 }

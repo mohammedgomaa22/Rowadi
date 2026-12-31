@@ -68,7 +68,7 @@ export function animateHome(header, reduced) {
     }
   });
 
-  for (const action of document.querySelectorAll('.studio-button, .footer-cta__link')) {
+  for (const action of document.querySelectorAll('.studio-button:not(.service-action), .footer-cta__link')) {
     const arrow = action.querySelector('.studio-arrow');
     let shift;
     let offset = 0;

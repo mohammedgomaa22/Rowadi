@@ -24,3 +24,15 @@ if (!reduced.matches && !navigator.connection?.saveData) {
   }, { rootMargin: '100px' });
   observer.observe(art);
 }
+
+const services = document.querySelector('.home-services');
+if (services && !reduced.matches) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    import('./modules/services-animations.js')
+      .then(({ initServicesAnimations }) => initServicesAnimations(services, reduced))
+      .catch(() => {});
+  }, { rootMargin: '220px' });
+  observer.observe(services);
+}
