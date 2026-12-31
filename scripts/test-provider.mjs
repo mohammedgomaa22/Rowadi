@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -13,18 +13,17 @@ const ids = records => records.map(r => r.id);
 
 test('local files, fixed menu labels, localized settings, UI, pages and services', async () => {
   for (const locale of ['ar','en']) {
-    const legacy = JSON.parse(await readFile(new URL('../src/locales/' + locale + '.json', import.meta.url)));
     const ui = provider.getUIDictionary(locale);
     const site = provider.getSiteSettings(locale);
-    assert.equal(site.brand, legacy.common.brandName);
+    assert.equal(site.brand, raw.settings.translations[locale].brand);
     assert.equal(site.contact.phone, raw.settings.contact.phone);
     assert(!('translations' in site));
-    assert.equal(ui.common.openMenu, legacy.common.openMenu);
-    for (const key of ['salla','domains','hosting','templates']) assert.equal(ui.studioNav[key], legacy.studioNav[key]);
-    assert.equal(provider.getPageContent('home', locale).hero.headline, legacy.home.headline);
+    assert.equal(ui.common.openMenu, raw.ui[locale].common.openMenu);
+    for (const key of ['salla','domains','hosting','templates']) assert.equal(ui.studioNav[key], raw.ui[locale].studioNav[key]);
+    assert.equal(provider.getPageContent('home', locale).hero.headline, raw.entities.pages[0].translations[locale].hero.headline);
     assert.deepEqual(ids(provider.getServices(locale)), ['svc-01','svc-02','svc-03','svc-04']);
     const service = provider.getServiceById('svc-01', locale);
-    assert.equal(service.title, legacy.studioNav.web);
+    assert.equal(service.title, raw.entities.services[0].translations[locale].title);
     assert.equal(provider.getServiceBySlug(service.slug, locale), service);
     assert.deepEqual(provider.getProducts(locale), []);
     assert.equal(provider.getProductBySlug('domains', locale), null);

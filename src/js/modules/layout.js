@@ -8,7 +8,7 @@ export function initLayoutExtras() {
   document.querySelector('[data-back-to-top]')?.addEventListener('click', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    document.querySelector('header a[href="/home/"]')?.focus({ preventScroll: true });
+    document.querySelector('header a[href$="/home/"]')?.focus({ preventScroll: true });
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
   });

@@ -1,0 +1,43 @@
+---
+import ServiceArt from './ServiceArt.astro';
+const { services, site, ui, home } = Astro.props;
+const number = i => String(i + 1).padStart(2, '0');
+---
+<section id="services" class="home-services" aria-labelledby="services-title" tabindex="-1">
+  <div class="services-frame">
+    <header class="services-intro">
+      <div>
+        <p class="services-eyebrow" data-services-intro>{home.services.eyebrow}</p>
+        <h2 id="services-title" data-services-intro>{home.services.heading} <span>{home.services.accent}</span></h2>
+      </div>
+      <div class="services-intro__aside" data-services-intro>
+        <p>{home.services.description}</p>
+        <nav class="services-jumps" aria-label={ui.homeServices.jump}>
+          {services.map((service, i) => <a href={"#service-" + service.artwork} aria-label={service.title}>{number(i)}</a>)}
+        </nav>
+      </div>
+    </header>
+    <div class="services-grid">
+      {services.map((service, i) => {
+        const id = 'service-' + service.artwork;
+        return (
+          <article id={id} class={'service-entry service-entry--' + service.artwork} aria-labelledby={id + '-title'} tabindex="-1">
+            <div class="service-entry__copy">
+              <span class="service-entry__index" aria-hidden="true">{number(i)}</span>
+              <h3 id={id + '-title'}>{service.title}</h3>
+              <p>{service.summary}</p>
+              <ul class="service-tags">
+                {service.technologies.map(key => <li>{site.technologies[key]}</li>)}
+              </ul>
+              <span class="studio-button studio-button--outline service-action" role="link" aria-disabled="true" aria-labelledby={id + '-action ' + id + '-title'} data-future-route={'/services/' + service.key + '/'} title={ui.common.comingSoonLabel}><span id={id + '-action'}>{ui.homeServices.explore}</span><i class="fa-solid fa-arrow-right studio-arrow" aria-hidden="true"></i></span>
+            </div>
+            <div class="service-art" aria-hidden="true"><ServiceArt artwork={service.artwork} /></div>
+          </article>
+        );
+      })}
+    </div>
+    <div class="services-end">
+      <span class="studio-button studio-button--outline" role="link" aria-disabled="true" data-future-route="/services/" title={ui.common.comingSoonLabel}>{ui.homeServices.exploreAll}<i class="fa-solid fa-arrow-right studio-arrow" aria-hidden="true"></i></span>
+    </div>
+  </div>
+</section>

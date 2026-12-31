@@ -1,0 +1,21 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteData } from '../lib/content/site.mjs';
+import '../css/home.css';
+import Footer from './Footer.astro';
+import StudioHeader from './StudioHeader.astro';
+import Hero from './Hero.astro';
+import Services from './Services.astro';
+const data = siteData(Astro.props.locale);
+const { locale, ui, home } = data;
+---
+<SiteLayout locale={locale} title={home.title} description={home.description}>
+    <a href="#main-content" class="studio-skip">{ui.common.skipToContent}</a>
+    <StudioHeader {...data} />
+    <main id="main-content" class="site-main" tabindex="-1">
+      <Hero {...data} />
+      <Services {...data} />
+    </main>
+    <Footer {...data} showCTA />
+    <script src="../js/home.js"></script>
+</SiteLayout>

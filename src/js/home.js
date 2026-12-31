@@ -5,7 +5,7 @@ import { initStudioHeader } from './modules/studio-header.js';
 
 initTheme();
 initLayoutExtras();
-applyCanonicalLink('/home/');
+applyCanonicalLink(document.documentElement.lang === 'en' ? '/en/home/' : '/home/');
 const header = initStudioHeader();
 const art = document.querySelector('[data-hero-art]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');

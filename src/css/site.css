@@ -1,3 +1,4 @@
+@import "tailwindcss" source(none);
 /* Full-site entry — does not import Coming Soon page CSS */
 @import "./base.css";
 @import "./components.css";
@@ -5,6 +6,13 @@
 @import "./pages/not-found.css";
 @import "./studio-buttons.css";
 @import "./editorial-footer.css";
+
+@source "../pages";
+@source "../layouts";
+@source "../components";
+@source "../js/home.js";
+@source "../js/site.js";
+@source "../js/modules/{theme,layout,nav,studio-header,animation,locale}.js";
 
 body.site-body {
   overflow-x: hidden;

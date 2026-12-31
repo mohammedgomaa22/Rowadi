@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
-import { preview } from 'vite';
+import { preview } from 'astro';
 
 const sizes = [320, 360, 390, 768, 1024, 1440, 1920];
 const screenshots = process.env.ROWADI_SCREENSHOTS;
@@ -14,16 +14,18 @@ const browser = await chromium.launch({
 
 try {
   for (const mode of ['production', 'en']) {
-    const server = await preview({ mode, preview: { open: false, host: '127.0.0.1' } });
-    const origin = server.resolvedUrls.local[0];
+    const server = await preview({ server: { host: '127.0.0.1' }, logLevel: 'error' });
+    const base = 'http://127.0.0.1:' + server.port + '/';
+    const origin = base + (mode === 'en' ? 'en/' : '');
     const rtl = mode === 'production';
-    const output = rtl ? 'dist' : 'dist-en';
+    const output = rtl ? 'dist' : 'dist/en';
     const html = readFileSync(output + '/home/index.html', 'utf8');
     const launch = readFileSync(output + '/index.html', 'utf8');
     assert.doesNotMatch(html, /{{t:|data-layout=/);
     assert.doesNotMatch(launch, /home-services|services-animations|hero-scene/);
     const page = await browser.newPage({ reducedMotion: 'reduce' });
     const errors = [];
+    if (!process.env.ONLINE) await page.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
     page.on('pageerror', error => errors.push(error.message));
     try {
       for (const theme of ['light', 'dark']) {
@@ -103,6 +105,7 @@ try {
       assert.deepEqual(errors, []);
 
       const plain = await browser.newPage({ javaScriptEnabled: false });
+      await plain.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
       await plain.goto(origin + 'home/');
       assert.equal(await plain.locator('#services h3:visible').count(), 4);
       await plain.locator('.hero-actions a[href="#services"]').click();
@@ -111,7 +114,7 @@ try {
       console.log(mode, 'hero WebGL, interaction, reduced motion and no-JS passed');
     } finally {
       await page.close();
-      await server.close();
+      await server.stop();
     }
   }
 } finally {

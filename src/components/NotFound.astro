@@ -1,0 +1,31 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteData } from '../lib/content/site.mjs';
+import '../css/site.css';
+import Footer from './Footer.astro';
+import ErrorHeader from './ErrorHeader.astro';
+const data = siteData(Astro.props.locale);
+const { locale, ui, homePath, launchPath } = data;
+---
+<SiteLayout locale={locale} title={ui.notFound.title} description={ui.notFound.description} error>
+    <a href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-50 focus:bg-desertGold focus:text-midnight focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-xl font-bold">
+      {ui.common.skipToContent}
+    </a>
+
+    <ErrorHeader {...data} />
+
+    <main id="main-content" class="site-main" role="main">
+      <section class="not-found">
+        <p class="not-found__code" aria-hidden="true">404</p>
+        <h1 class="not-found__title">{ui.notFound.heading}</h1>
+        <p class="not-found__text">{ui.notFound.text}</p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href={homePath}>{ui.common.backHome}</a>
+          <a class="btn btn-secondary" href={launchPath}>{ui.common.launchPage}</a>
+        </div>
+      </section>
+    </main>
+    <Footer {...data} />
+    <script src="../js/site.js"></script>
+</SiteLayout>

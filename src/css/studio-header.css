@@ -30,6 +30,7 @@
 }
 .studio-control { padding-inline: .7rem; min-width: 46px; letter-spacing: normal; background: var(--surface-elevated); }
 .studio-control i { font-size: .9rem; }
+a.studio-control { color: var(--text-secondary); text-decoration: none; }
 button.studio-control { cursor: pointer; }
 button.studio-control:hover { border-color: var(--studio-gold-ink); }
 .studio-menu { display: none; }

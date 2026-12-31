@@ -1,16 +1,17 @@
 import { chromium } from 'playwright-core';
-import { preview } from 'vite';
+import { preview } from 'astro';
 import assert from 'node:assert/strict';
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'msedge' });
 const failures = [];
 try {
   for (const mode of ['production', 'en']) {
-    const server = await preview({ mode, preview: { open: false, host: '127.0.0.1', port: 4173 } });
+    const server = await preview({ server: { host: '127.0.0.1' }, logLevel: 'error' });
     const page = await browser.newPage();
-    const origin = server.resolvedUrls.local[0];
+    const base = 'http://127.0.0.1:' + server.port + '/';
+    const origin = base + (mode === 'en' ? 'en/' : '');
     page.on('pageerror', error => failures.push(error.message));
-    if (!process.env.ONLINE) await page.route('**/*', route => route.request().url().startsWith(origin)
+    if (!process.env.ONLINE) await page.route('**/*', route => route.request().url().startsWith(base)
       ? route.continue() : route.abort());
     try {
       for (const path of ['', 'home/', '404.html']) {
@@ -49,8 +50,28 @@ try {
         }
         console.log(mode, path || '/', '7 sizes checked');
       }
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.evaluate(() => localStorage.removeItem('rowadi-theme'));
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(origin + 'home/');
+        assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+        for (const theme of ['dark', 'light']) {
+          if (width < 1100) await page.locator('[data-nav-toggle]').click();
+          await page.locator('[data-theme-toggle]').click();
+          const language = page.locator('a.studio-control');
+          const target = new URL(await language.getAttribute('href'), base).href;
+          assert.notEqual(page.url(), target);
+          await language.click();
+          await page.waitForURL(target);
+          await page.reload();
+          assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+          assert.equal(await page.locator('html').getAttribute('lang'), target.endsWith('/en/home/') ? 'en' : 'ar');
+          assert.equal(await page.locator('link[rel="canonical"]').count() <= 1, true);
+        }
+      }
       const plain = await browser.newPage({ javaScriptEnabled: false });
-      await plain.route('**/*', route => route.request().url().startsWith(origin)
+      await plain.route('**/*', route => route.request().url().startsWith(base)
         ? route.continue() : route.abort());
       for (const path of ['', 'home/']) {
         await plain.goto(origin + path);
@@ -60,7 +81,7 @@ try {
       await plain.close();
     } finally {
       await page.close();
-      await server.close();
+      await server.stop();
     }
   }
 } finally {

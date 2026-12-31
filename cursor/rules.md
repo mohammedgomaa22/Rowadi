@@ -5,9 +5,9 @@
 
 ## Multi-page project
 
-See README.md for build and test commands. The Coming Soon entries below apply to / only.
-Home and 404 use src/css/site.css and src/js/site.js, shared src/partials and theme controls.
-All pages use src/locales and src/css/base.css. Keep Arabic and English keys aligned.
+See README.md for build and test commands. The Coming Soon entries below apply to / and /en/.
+Astro home uses home.css and home.js. Errors use site.css and site.js. Both share src/components, theme controls and the build-time provider.
+Only launch uses src/locales. Keep base.css compatible with both builds.
 Playwright Core is for development tests only.
 
 ## Role
@@ -55,7 +55,7 @@ If unsure whether a change is organizational or visual, prefer the smaller fix a
 Coming Soon site for Rowadi (static public page; admin/Supabase planned later).
 
 Current stack:
-- Vite (`npm run dev` / `build` / `preview`) — `vite.config.js`
+- Astro Static with Vite (`npm run dev` / `build` / `preview`) — `astro.config.mjs`
 - Tailwind CSS **v4** via `@tailwindcss/vite` (not CDN, not v3 config)
 - Brand tokens: `src/css/variables.css`
 - App CSS entry: `src/css/main.css`
@@ -214,7 +214,7 @@ Supabase will power the admin dashboard and live content when added.
 
 ```text
 index.html
-vite.config.js
+astro.config.mjs
 package.json
 public/logo/logo.png
 public/logo/favicon.png

@@ -1,0 +1,22 @@
+---
+const { home, ui } = Astro.props;
+---
+<section class="home-hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="hero-eyebrow" data-reveal>{home.hero.eyebrow}</p>
+    <h1 id="hero-title"><span data-reveal>{home.hero.headline}</span> <span class="hero-accent" data-reveal>{home.hero.headlineAccent}</span></h1>
+    <p class="hero-description" data-reveal>{home.hero.text}</p>
+    <div class="hero-actions" data-reveal>
+      <span class="studio-button studio-button--gold" role="link" aria-disabled="true" data-future-route="/contact/" title={ui.common.comingSoonLabel}>{home.hero.start}<i class="fa-solid fa-arrow-right studio-arrow" aria-hidden="true"></i></span>
+      <a class="studio-button studio-button--outline" href="#services">{home.hero.explore}<i class="fa-solid fa-arrow-right studio-arrow" aria-hidden="true"></i></a>
+    </div>
+    <ul class="hero-values" data-reveal>
+      <li><i class="fa-solid fa-sliders" aria-hidden="true"></i>{home.hero.value1}</li><li><i class="fa-solid fa-layer-group" aria-hidden="true"></i>{home.hero.value2}</li>
+      <li><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>{home.hero.value3}</li><li><i class="fa-solid fa-headset" aria-hidden="true"></i>{home.hero.value4}</li>
+    </ul>
+  </div>
+  <div class="hero-art" data-hero-art aria-hidden="true" data-reveal>
+    <div class="hero-grid"></div>
+    <div class="hero-fallback"><i></i><i></i><i></i><b></b></div>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+---
+const { artwork } = Astro.props;
+---
+{artwork === 'website' && (
+<svg viewBox="0 0 360 210" focusable="false">
+  <path class="art-wire" d="M33 164H14v-44M304 36h34v41M35 175h112m168-65h25v71h-35"/>
+  <circle class="art-node" cx="14" cy="120" r="3"/><circle class="art-node" cx="338" cy="77" r="3"/>
+  <g class="art-depth">
+    <rect class="art-shell" x="43" y="35" width="241" height="132" rx="9"/>
+    <path class="art-wire" d="M44 57h239"/><circle class="art-node" cx="55" cy="46" r="2"/><circle class="art-muted" cx="63" cy="46" r="2"/><circle class="art-muted" cx="71" cy="46" r="2"/>
+    <rect class="art-panel" x="54" y="66" width="219" height="65" rx="4"/>
+    <path class="art-text" d="M66 83h64m-64 9h48m-48 11h38"/><path class="art-gold-line" d="M67 114h24"/>
+    <ellipse class="art-gold-line" cx="208" cy="99" rx="40" ry="16" transform="rotate(-26 208 99)"/>
+    <ellipse class="art-wire" cx="208" cy="99" rx="33" ry="21" transform="rotate(21 208 99)"/>
+    <circle class="art-gold" cx="208" cy="99" r="10"/><circle class="art-signal" cx="238" cy="81" r="3"/>
+    <path class="art-text" d="M58 142h51m13 0h52m13 0h47M58 152h34m30 0h34m31 0h34"/>
+  </g>
+  <g class="art-foreground">
+    <rect class="art-shell" x="251" y="95" width="60" height="92" rx="10"/>
+    <path class="art-text" d="M274 102h13"/>
+    <rect class="art-panel" x="257" y="112" width="48" height="41" rx="4"/>
+    <circle class="art-gold" cx="281" cy="131" r="6"/><ellipse class="art-gold-line" cx="281" cy="131" rx="14" ry="6" transform="rotate(-26 281 131)"/>
+    <path class="art-text" d="M265 162h32m-32 8h23"/>
+  </g>
+</svg>
+)}
+{artwork === 'commerce' && (
+<svg viewBox="0 0 360 210" focusable="false">
+  <path class="art-wire" d="M37 162H21v-35m286-83h28v41M81 174h156m54 16h41v-24"/>
+  <circle class="art-node" cx="21" cy="127" r="3"/><circle class="art-node" cx="335" cy="85" r="3"/>
+  <g class="art-depth">
+    <rect class="art-shell" x="44" y="37" width="257" height="126" rx="10"/>
+    <path class="art-wire" d="M45 59h255"/><path class="art-text" d="M59 48h23m153 0h12m8 0h12m8 0h12"/>
+    <rect class="art-panel" x="56" y="69" width="70" height="57" rx="4"/><rect class="art-panel" x="134" y="69" width="70" height="57" rx="4"/><rect class="art-panel" x="212" y="69" width="76" height="57" rx="4"/>
+    <path class="art-gold" d="M76 90h30l3 24H73zm7 0v-4a8 8 0 0 1 16 0v4z" fill-rule="evenodd"/>
+    <path class="art-gold-line" d="m151 106 19-27 18 27zm8 0v10h21v-10"/>
+    <circle class="art-gold" cx="249" cy="97" r="15"/><circle class="art-shell" cx="249" cy="97" r="7"/>
+    <path class="art-text" d="M57 138h39m39 0h39m39 0h39M57 148h23m55 0h23m55 0h23"/>
+  </g>
+  <g class="art-foreground">
+    <rect class="art-shell" x="238" y="137" width="79" height="43" rx="8"/>
+    <path class="art-gold-line" d="M248 149h5l4 13h13l4-10h-19m4 14h1m8 0h1"/><path class="art-text" d="M281 150h25m-25 7h18"/><path class="art-signal-line" d="m291 166 4 3 7-7"/>
+  </g>
+</svg>
+)}
+{artwork === 'apps' && (
+<svg viewBox="0 0 360 210" focusable="false">
+  <path class="art-wire art-dashed" d="M42 149h22l34-44h95l28 52h99M40 66h68l36 39h70l32-52h68"/>
+  <circle class="art-node" cx="40" cy="66" r="4"/><circle class="art-node" cx="42" cy="149" r="4"/><circle class="art-node" cx="314" cy="53" r="4"/><circle class="art-node" cx="320" cy="157" r="4"/>
+  <g class="art-depth">
+    <rect class="art-shell" x="143" y="54" width="112" height="100" rx="8"/>
+    <path class="art-wire" d="M144 72h110"/><path class="art-text" d="M154 63h24"/>
+    <rect class="art-panel" x="181" y="81" width="63" height="33" rx="3"/><path class="art-text" d="M187 123h43m-43 8h32"/>
+    <rect class="art-shell" x="79" y="33" width="83" height="142" rx="12"/>
+    <path class="art-text" d="M113 42h15"/><rect class="art-panel" x="87" y="53" width="67" height="58" rx="4"/>
+    <circle class="art-gold-line" cx="120" cy="81" r="18"/><path class="art-gold-line" d="m111 82 6 6 12-13"/>
+    <path class="art-text" d="M90 126h50m-50 9h42m-42 9h34"/><path class="art-signal-line" d="M93 157h54"/>
+  </g>
+  <g class="art-foreground">
+    <rect class="art-shell" x="200" y="79" width="72" height="108" rx="11"/>
+    <path class="art-text" d="M229 87h15"/><rect class="art-panel" x="207" y="97" width="58" height="31" rx="4"/>
+    <path class="art-gold-line" d="m214 120 12-9 10 3 18-10"/>
+    <path class="art-text" d="M213 140h40m-40 9h34m-34 10h23"/><circle class="art-signal" cx="253" cy="166" r="3"/>
+  </g>
+</svg>
+)}
+{artwork === 'support' && (
+<svg viewBox="0 0 360 210" focusable="false">
+  <path class="art-wire art-dashed" d="M24 83h32l29-35h108m106-8h32v49M29 148h34m159 36h82l22-31"/>
+  <circle class="art-node" cx="24" cy="83" r="4"/><circle class="art-node" cx="331" cy="89" r="4"/><circle class="art-node" cx="326" cy="153" r="4"/>
+  <g class="art-depth">
+    <rect class="art-shell" x="48" y="46" width="247" height="117" rx="11"/>
+    <path class="art-wire" d="M50 68h243"/><path class="art-text" d="M61 57h39m153 0h28"/>
+    <rect class="art-panel" x="60" y="80" width="163" height="68" rx="4"/>
+    <path class="art-wire" d="M70 96h143M70 113h143M70 130h143M91 87v52m26-52v52m26-52v52m26-52v52m26-52v52"/>
+    <path class="art-signal-line" d="m70 124 20-1 12-13 17 8 18-19 15 11 14-10 17 5 26-16"/>
+    <path class="art-text" d="M238 87h43m-43 13h34m-34 14h39m-39 16h33m-33 13h21"/>
+  </g>
+  <g class="art-foreground">
+    <path class="art-shell" d="M248 109q24 2 42-7v25c0 25-15 38-42 50-27-12-42-25-42-50v-25q18 9 42 7z"/>
+    <path class="art-gold-line" d="M248 116q20 2 34-4v16c0 18-12 30-34 41-22-11-34-23-34-41v-16q14 6 34 4z"/>
+    <path class="art-signal-line" d="m234 137 9 9 18-19"/>
+  </g>
+</svg>
+)}

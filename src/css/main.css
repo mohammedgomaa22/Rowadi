@@ -1,7 +1,11 @@
+@import "tailwindcss" source(none);
 /* Coming Soon entry CSS — path must stay stable for index.html */
 @import "./base.css";
 @import "./components.css";
 @import "./pages/coming-soon.css";
+@source "../../index.html";
+@source "../js/main.js";
+@source "../js/modules/animation.js";
 
 /* Coming Soon locked appearance (no theme switching) */
 body {

@@ -1,14 +1,15 @@
 /* Site-wide config helpers (SEO-ready; canonical deferred until domain is fixed) */
 
-/** @type {string | null} Set to absolute origin later, e.g. "https://rowadi.com" */
-export const SITE_ORIGIN = import.meta.env.VITE_SITE_ORIGIN || null;
+// Only an explicitly configured production origin may emit a canonical.
+function siteOrigin(value) {
+  if (!value || !URL.canParse(value)) return null;
+  const url = new URL(value);
+  if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash) return null;
+  if (/^(localhost\.?$|127\.|0\.|\[::1\])/.test(url.hostname) || url.hostname.endsWith('.localhost')) return null;
+  return url.origin;
+}
 
-/** Routes that currently have real HTML pages in this phase */
-export const EXISTING_ROUTES = Object.freeze([
-  '/',
-  '/home/',
-  '/404.html',
-]);
+export const SITE_ORIGIN = siteOrigin(import.meta.env.VITE_SITE_ORIGIN);
 
 /**
  * Build a canonical URL once SITE_ORIGIN is set.
@@ -27,8 +28,9 @@ export function buildCanonicalUrl(pathname) {
  * @param {string} pathname
  */
 export function applyCanonicalLink(pathname) {
-  const href = buildCanonicalUrl(pathname);
-  if (!href || typeof document === 'undefined') return;
+  if (typeof document === 'undefined') return;
+  const href = buildCanonicalUrl(pathname === '/' && document.documentElement.lang === 'en' ? '/en/' : pathname);
+  if (!href) return;
 
   let link = document.querySelector('link[rel="canonical"]');
   if (!link) {

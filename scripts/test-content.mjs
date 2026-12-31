@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { validateSettings, validateEntities, validateRedirects } from '../src/lib/content/contracts.mjs';
+import { validateSettings, validateUI, validateEntities, validateRedirects } from '../src/lib/content/contracts.mjs';
 
 const read = file => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
 const json = file => JSON.parse(read(file + '.json'));
@@ -15,52 +15,26 @@ validateSettings(settings);
 validateEntities(data);
 validateRedirects(local('redirects'));
 
-// Compatibility checks can retire when the Vite dictionaries stop feeding the site.
-assert.deepEqual(settings.social, json('social-links'));
-const footer = read('partials/footer.html');
-assert(footer.includes('tel:' + settings.contact.phone));
-assert(footer.includes('href="' + settings.contact.whatsapp + '"'));
+validateUI({ar: json('i18n/ui/ar'), en: json('i18n/ui/en')});
 assert.deepEqual(data.services.map(s => s.key), ['web-development','ecommerce','app-development','maintenance-support']);
 assert.deepEqual(data.products.map(p => p.type), ['salla-themes','domains','hosting','digital-templates']);
-const cards = read('partials/home-services.html').match(/<article\b[\s\S]*?<\/article>/g);
-assert.equal(cards.length, data.services.length);
-data.services.forEach((service, i) => {
+const artwork = read('components/ServiceArt.astro');
+for (const [i, service] of data.services.entries()) {
   assert.equal(service.order, i + 1);
-  assert(cards[i].includes('id="service-' + service.artwork + '"'));
-  const chips = [...cards[i].matchAll(/<li>\{\{t:homeServices\.(\w+)\}\}<\/li>/g)];
-  assert.deepEqual(service.technologies, chips.map(match => match[1]));
-});
-for (const locale of settings.locales) {
-  const old = json('locales/' + locale);
-  const ui = json('i18n/ui/' + locale);
-  const site = settings.translations[locale];
-  const home = data.pages[0].translations[locale];
-  assert.equal(home.status, 'published');
-  assert.equal(site.brand, old.common.brandName);
-  assert.equal(settings.brandMark, old.common.brandNameEn);
-  assert.deepEqual({ ...home.hero, title: home.title, description: home.description }, old.home);
-  assert.deepEqual({ ...site.footer, description: site.description, ...ui.footer }, old.footer);
-  const section = { ...home.services, ...site.technologies, ...ui.homeServices };
-  const nav = { ...ui.studioNav };
-  data.services.forEach((service, i) => {
-    const copy = service.translations[locale];
-    assert.equal(copy.status, 'published');
-    section[service.artwork + 'Copy'] = copy.summary;
-    nav[['web','commerce','apps','support'][i]] = copy.title;
-  });
-  assert.deepEqual(section, old.homeServices);
-  data.products.forEach((product, i) => {
-    const label = ['salla','domains','hosting','templates'][i];
-    assert.equal(product.availability, i === 3 ? 'coming-soon' : 'available');
-    assert.equal(product.translations[locale].name, old.studioNav[label].split(' — ')[0]);
-    if (i < 3) nav[label] = product.translations[locale].name;
-  });
-  assert.deepEqual(nav, old.studioNav);
-  assert.deepEqual(ui.navigation, old.navigation);
-  assert.deepEqual(ui.notFound, old.notFound);
-  assert.deepEqual({ ...ui.common, brandName: site.brand, brandNameEn: settings.brandMark }, old.common);
+  assert(artwork.includes("artwork === '" + service.artwork + "'"));
 }
-console.log('Local contracts and AR/EN compatibility passed');
+for (const locale of settings.locales) {
+  const ui = json('i18n/ui/' + locale);
+  assert.equal(data.pages[0].translations[locale].status, 'published');
+  for (const service of data.services) assert.equal(service.translations[locale].status, 'published');
+  for (const [i, product] of data.products.entries()) {
+    const key = ['salla','domains','hosting','templates'][i];
+    assert.equal(product.availability, i === 3 ? 'coming-soon' : 'available');
+    assert.equal(product.translations[locale].name, ui.studioNav[key].split(' — ')[0]);
+  }
+  assert.deepEqual(Object.keys(json('locales/' + locale)), ['launch']);
+}
+console.log('Local contracts, artwork references and AR/EN UI passed');
 
 // Synthetic validation cases live only in memory.
 function reject(change, reason, source = data, check = validateEntities) {

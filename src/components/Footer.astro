@@ -1,0 +1,80 @@
+---
+const platforms = {
+  facebook: ['Facebook', 'fa-facebook-f'],
+  instagram: ['Instagram', 'fa-instagram'],
+  linkedin: ['LinkedIn', 'fa-linkedin-in'],
+  github: ['GitHub', 'fa-github'],
+  x: ['X', 'fa-x-twitter'],
+  youtube: ['YouTube', 'fa-youtube'],
+  tiktok: ['TikTok', 'fa-tiktok'],
+  whatsapp: ['WhatsApp', 'fa-whatsapp'],
+};
+const { site, ui, homePath, services, showCTA } = Astro.props;
+const phone = site.contact.phone.replace(/^(\+20)(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4');
+const social = Object.entries(platforms).filter(([key]) => site.social[key]);
+---
+<footer class="editorial-footer" data-site-footer>
+  {showCTA && (
+<section class="footer-cta" aria-labelledby="footer-cta-title">
+  <div class="footer-frame footer-cta__inner">
+    <div data-footer-reveal>
+      <p class="footer-cta__eyebrow">{site.footer.ctaEyebrow}</p>
+      <h2 id="footer-cta-title">{site.footer.ctaHeading} <span>{site.footer.ctaAccent}</span></h2>
+    </div>
+    <a class="footer-round footer-cta__link" data-footer-reveal href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={ui.common.whatsappCta}>
+      <i class="fa-solid fa-arrow-right studio-arrow" aria-hidden="true"></i>
+    </a>
+  </div>
+</section>
+)}
+  <div class="footer-frame footer-main">
+    <div class="footer-brand">
+      <a class="footer-logo" href={homePath} aria-label={ui.common.homeAria}>
+        <img src="/logo/logo.png" alt={site.brandMark} width="180" height="79" loading="lazy" decoding="async">
+      </a>
+      <p>{site.description}</p>
+      {social.length > 0 && <ul class="footer-social" aria-label={ui.footer.socialLabel}>
+        {social.map(([key, [label, icon]]) => <li><a class="footer-round footer-social__link" href={site.social[key]} target="_blank" rel="noopener noreferrer" aria-label={label}><i class={"fa-brands " + icon} aria-hidden="true"></i></a></li>)}
+      </ul>}
+    </div>
+    <div class="footer-nav-grid">
+      <div class="footer-column">
+        <h2>{ui.footer.services}</h2>
+        <ul>
+          {services.map(service => <li><span role="link" aria-disabled="true" data-future-route={"/services/" + service.key + "/"} title={ui.common.comingSoonLabel}>{service.title}</span></li>)}
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h2>{ui.footer.products}</h2>
+        <ul>
+          <li><span role="link" aria-disabled="true" data-future-route="/products/salla-themes/" title={ui.common.comingSoonLabel}>{ui.studioNav.salla}</span></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/products/domains/" title={ui.common.comingSoonLabel}>{ui.studioNav.domains}</span></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/products/hosting/" title={ui.common.comingSoonLabel}>{ui.studioNav.hosting}</span></li>
+          <li><span role="link" aria-disabled="true" title={ui.common.comingSoonLabel}>{ui.studioNav.templates}</span></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h2>{site.brand}</h2>
+        <ul>
+          <li><a href={homePath}>{ui.navigation.home}</a></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/work/" title={ui.common.comingSoonLabel}>{ui.studioNav.portfolio}</span></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/about/" title={ui.common.comingSoonLabel}>{ui.studioNav.about}</span></li>
+          <li><span role="link" aria-disabled="true" data-future-route="/contact/" title={ui.common.comingSoonLabel}>{ui.studioNav.contact}</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-column footer-contact">
+      <h2>{ui.footer.contactTitle}</h2>
+      <ul>
+        <li><a href={"tel:" + site.contact.phone}><i class="fa-solid fa-phone footer-contact__icon" aria-hidden="true"></i><span><strong>{ui.footer.phone}</strong><bdi dir="ltr">{phone}</bdi></span></a></li>
+        <li><a href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp footer-contact__icon" aria-hidden="true"></i><span><strong>{ui.footer.whatsapp}</strong><span>{ui.common.whatsappCta}</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-frame footer-signature" aria-hidden="true" dir="ltr">{site.brandMark}</p>
+  <div class="footer-frame footer-legal">
+    <p><bdi dir="ltr">© <span data-year></span> {site.brandMark}</bdi> — {ui.footer.rights}</p>
+    <span role="link" aria-disabled="true" data-future-route="/privacy/" title={ui.common.comingSoonLabel}>{ui.footer.privacyPolicy}</span>
+    <a class="footer-round footer-top" data-back-to-top href="#top" aria-label={ui.footer.backToTop}><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+  </div>
+</footer>

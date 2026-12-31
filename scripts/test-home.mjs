@@ -1,12 +1,8 @@
 import assert from 'node:assert/strict';
-import { renderFooterSocial } from './footer-social.mjs';
-
-assert.equal(renderFooterSocial({}), '');
-assert.match(renderFooterSocial({ whatsapp: 'https://wa.me/201026053956' }), /aria-label="WhatsApp"/);
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
-import { preview } from 'vite';
+import { preview } from 'astro';
 
 const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || 'msedge',
@@ -17,14 +13,16 @@ if (shots) mkdirSync(shots, { recursive: true });
 
 try {
   for (const mode of ['production', 'en']) {
-    const server = await preview({ mode, preview: { host: '127.0.0.1', open: false } });
-    const origin = server.resolvedUrls.local[0];
+    const server = await preview({ server: { host: '127.0.0.1' }, logLevel: 'error' });
+    const base = 'http://127.0.0.1:' + server.port + '/';
+    const origin = base + (mode === 'en' ? 'en/' : '');
     const page = await browser.newPage();
     const errors = [];
+    if (!process.env.ONLINE) await page.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
     page.on('pageerror', error => errors.push(error.message));
     try {
       const rtl = mode === 'production';
-      const output = rtl ? 'dist' : 'dist-en';
+      const output = rtl ? 'dist' : 'dist/en';
       const html = readFileSync(output + '/home/index.html', 'utf8');
       assert.doesNotMatch(html, /{{t:|data-layout=/);
       if (!rtl) assert.equal(html.match(/<nav id="studio-nav"[\s\S]*?<\/nav>/)?.[0].match(/Web Hosting/g).length, 1);
@@ -136,6 +134,7 @@ try {
       assert.equal(await page.evaluate(() => window.scrollY), 0);
 
       const plain = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+      await plain.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
       await plain.goto(origin + 'home/');
       assert.ok(await plain.locator('h1').isVisible());
       await plain.locator('.studio-dropdown summary').first().click();
@@ -144,7 +143,7 @@ try {
       console.log(mode, '16 viewport/theme combinations, keyboard, theme persistence, fallback and no JS passed');
     } finally {
       await page.close();
-      await server.close();
+      await server.stop();
     }
   }
 } finally {

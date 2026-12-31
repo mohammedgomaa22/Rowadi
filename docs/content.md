@@ -1,10 +1,10 @@
-# Rowadi content contracts and provider · 00.03
+# Rowadi content contracts and provider · 00.04
 
-Run `node scripts/test-content.mjs` at the repository root. The executable contracts in `src/lib/content/contracts.mjs` operate on supplied objects only. Tests read local files. Nothing imports these records into public pages yet.
+Run `node scripts/test-content.mjs` at the repository root. The executable contracts in `src/lib/content/contracts.mjs` operate on supplied objects only. Tests read local files. Astro renders approved fields into static HTML.
 
 ## Ownership and transition
 
-Vite still owns the live output through `src/locales`, `src/social-links.json`, HTML and partials. Keep changes synchronized until 00.04 moves each consumer to Astro. Remove redundant keys and parity checks only after the final consumer moves and output is verified. Keep the launch dictionary and launch assets isolated. Leave unused legacy services/products/contact placeholders behind.
+Astro loads managed content and UI through src/lib/content/site.mjs for both home and error pages. Social links come from settings.json and appear only when configured. The protected launch template alone still needs src/locales/{ar,en}.json (launch keys only). Keep its embedded branding and contact details independent until launch replacement is approved.
 
 - Developer UI in `src/i18n/ui/{ar,en}.json` holds controls, accessibility, fixed menu labels, footer labels, service actions and 404 messages including its existing metadata. Add loading, validation, pagination and other controls when their approved copy exists.
 - Shared editorial data in `src/content/local` includes only public business information. No customer inquiries, credentials, deployment origin or hooks. The same catalog serves Egypt and Gulf markets. Currency never follows UI language automatically.
@@ -37,7 +37,7 @@ Use a small portable array of plain text blocks for article bodies. Initial type
 
 ## Routing, SEO and safety
 
-- Arabic uses the default root, English /en/ in 00.05. Join translations by ID. Never fill English URLs with Arabic text. Skip absent and draft translations. Reject incomplete published data. Generate reciprocal hreflang only between published routable variants.
+- Arabic uses the default root, English /en/. Join translations by ID. Never fill English URLs with Arabic text. Skip absent and draft translations. Reject incomplete published data. Generate reciprocal hreflang only between published routable variants.
 - Slugs are one NFC lower-case Unicode segment with letters or numbers separated by single hyphens. Reject reserved category, page, tag and author. Check uniqueness by collection and locale including drafts. Validate final route collisions, aliases and encoded paths in 00.05.
 - Redirects use root-relative paths without queries or fragments, or HTTPS destinations. Allow 301/302/307/308 and boolean enabled. Reject duplicate sources and local self redirects after decoding and trimming trailing slashes. In 00.05 resolve absolute same-origin destinations against the deployment origin, reject cycles and conflicting live paths, review external destinations and flatten chains before export.
 - SEO fields are optional title, description, canonical (approved HTTPS exception only), robots (index/noindex paired with follow/nofollow), ogTitle, ogDescription and image (media contract). Prefer localized overrides, then entity title/name and description/summary/excerpt, then localized site defaults and brand/description. OG falls back to resolved text and global image. Omit missing images. Generate self canonical from configured origin and path by default. Environment restrictions override editorial indexing. Keep 404 and previews out of search.
@@ -46,7 +46,7 @@ Use a small portable array of plain text blocks for article bodies. Initial type
 
 ## Build-time content provider
 
-From the repository root run `node scripts/test-provider.mjs` as well as the compatibility tests. Only import this API in Node build code. Vite pages and browser modules remain independent.
+From the repository root run `node scripts/test-provider.mjs` as well as the compatibility tests. Only import this API in Node build code. Browser modules remain independent.
 
 ```js
 import { createContentProvider } from './src/lib/content/provider.mjs';
@@ -88,7 +88,7 @@ Services and packages use ascending order. Posts use descending publication date
 
 ### Lifecycle and migration
 
-In 00.04 initialize once in a shared Astro build module and await the same promise from templates and build functions in that module graph. Separate workers may initialize independently. Reinitialize after edits or on a fresh build. A failed initialization rejects the promise and must abort the build. No persistent cache or automatic retry with older content. Keep files unchanged during a build since local reads are not transactional.
+The shared site.mjs module awaits provider initialization once per module graph. Its siteData(locale) wrapper reads home, services, settings and UI. Restart dev after JSON edits. Separate workers may initialize independently. Reinitialize after edits or on a fresh build. A failed initialization rejects the promise and must abort the build. No persistent cache or automatic retry with older content. Keep files unchanged during a build since local reads are not transactional.
 
 Use studioNav.salla, domains, hosting and templates from the UI dictionary for both fixed menus. These labels are approved independently of product drafts. Keep unavailable links disabled until a published translation and a generated destination both exist. Never read raw draft records for navigation. Preserve the complete templates label including the coming-soon suffix.
 

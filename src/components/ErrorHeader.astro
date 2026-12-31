@@ -1,0 +1,56 @@
+---
+const { site, homePath, ui } = Astro.props;
+---
+<header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <a class="site-logo" href={homePath} aria-label={ui.common.homeAria}>
+      <img src="/logo/logo.png" alt={site.brand + " " + site.brandMark} width="200" height="88" decoding="async">
+    </a>
+
+    <nav class="site-nav" aria-label={ui.common.mainNavLabel}>
+      <a class="site-nav__link" href={homePath} data-nav="home">{ui.navigation.home}</a>
+      <span class="site-nav__link is-disabled" data-nav="services" aria-disabled="true" title={ui.common.comingSoonLabel}>{ui.navigation.services}</span>
+      <span class="site-nav__link is-disabled" data-nav="products" aria-disabled="true" title={ui.common.comingSoonLabel}>{ui.navigation.products}</span>
+      <span class="site-nav__link is-disabled" data-nav="work" aria-disabled="true" title={ui.common.comingSoonLabel}>{ui.navigation.work}</span>
+      <span class="site-nav__link is-disabled" data-nav="about" aria-disabled="true" title={ui.common.comingSoonLabel}>{ui.navigation.about}</span>
+      <span class="site-nav__link is-disabled" data-nav="contact" aria-disabled="true" title={ui.common.comingSoonLabel}>{ui.navigation.contact}</span>
+    </nav>
+
+    <div class="site-header__actions">
+      <button
+        type="button"
+        class="theme-toggle"
+        data-theme-toggle
+        data-label-to-dark={ui.common.themeToggleLight}
+        data-label-to-light={ui.common.themeToggleDark}
+        aria-pressed="false"
+        aria-label={ui.common.themeToggleLight}
+      >
+        <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true"><i class="fa-solid fa-sun"></i></span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true"><i class="fa-solid fa-moon"></i></span>
+      </button>
+      <span class="lang-switch" data-lang-switch aria-disabled="true" title={ui.common.langSwitchTitle}>EN</span>
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        data-label-open={ui.common.openMenu}
+        data-label-close={ui.common.closeMenu}
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={ui.common.openMenu}
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="site-nav-mobile" data-nav-mobile aria-label={ui.common.mobileNavLabel}>
+    <a class="site-nav-mobile__link" href={homePath} data-nav="home">{ui.navigation.home}</a>
+    <span class="site-nav-mobile__link is-disabled" data-nav="services" aria-disabled="true" title={ui.common.comingSoonLabel}>{ui.navigation.services}</span>
+    <span class="site-nav-mobile__link is-disabled" data-nav="products" aria-disabled="true" title={ui.common.comingSoonLabel}>{ui.navigation.products}</span>
+    <span class="site-nav-mobile__link is-disabled" data-nav="work" aria-disabled="true" title={ui.common.comingSoonLabel}>{ui.navigation.work}</span>
+    <span class="site-nav-mobile__link is-disabled" data-nav="about" aria-disabled="true" title={ui.common.comingSoonLabel}>{ui.navigation.about}</span>
+    <span class="site-nav-mobile__link is-disabled" data-nav="contact" aria-disabled="true" title={ui.common.comingSoonLabel}>{ui.navigation.contact}</span>
+  </nav>
+</header>

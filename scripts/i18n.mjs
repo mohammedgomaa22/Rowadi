@@ -10,12 +10,6 @@ export function normalizeLocale(value) {
   return raw.startsWith('en') ? 'en' : 'ar';
 }
 
-export function getBuildLocale(mode) {
-  if (process.env.ROWADI_LOCALE) return normalizeLocale(process.env.ROWADI_LOCALE);
-  if (mode) return normalizeLocale(mode === 'en' ? 'en' : 'ar');
-  return 'ar';
-}
-
 export function loadLocaleMessages(locale = 'ar') {
   const file = resolve(ROOT, 'src/locales', `${normalizeLocale(locale)}.json`);
   return JSON.parse(readFileSync(file, 'utf8'));
@@ -46,6 +40,7 @@ export function applyI18nToHtml(html, locale = 'ar') {
       if (typeof value !== 'string') {
         throw new Error(`[i18n] Missing key "${key}" for locale "${normalized}"`);
       }
-      return value;
+      return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
     });
 }
