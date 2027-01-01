@@ -1,0 +1,5 @@
+---
+import { renderHead } from '../lib/seo/head.mjs';
+const { page } = Astro.props;
+---
+<Fragment set:html={renderHead(page)} />

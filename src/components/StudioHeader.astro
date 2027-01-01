@@ -1,5 +1,5 @@
 ---
-const { site, home, services, homePath, ui, locale } = Astro.props;
+const { site, home, services, homePath, otherHomePath, ui, locale } = Astro.props;
 ---
 <header class="studio-header" data-studio-header>
   <div class="studio-bar">
@@ -24,7 +24,7 @@ const { site, home, services, homePath, ui, locale } = Astro.props;
       <span class="" role="link" aria-disabled="true" data-future-route="/contact/" title={ui.common.comingSoonLabel}>{ui.studioNav.contact}</span>
     </nav>
     <div class="studio-controls">
-      <a class="studio-control" href={locale === "ar" ? "/en/home/" : "/home/"} hreflang={locale === "ar" ? "en" : "ar"} aria-label={locale === "ar" ? "English" : "العربية"}><i class="fa-solid fa-globe" aria-hidden="true"></i>{ui.studioNav.language}</a>
+      <a class="studio-control" href={otherHomePath} hreflang={locale === "ar" ? "en" : "ar"} aria-label={locale === "ar" ? "English" : "العربية"}><i class="fa-solid fa-globe" aria-hidden="true"></i>{ui.studioNav.language}</a>
       <button type="button" class="theme-toggle studio-control" data-theme-toggle data-micro aria-pressed="false"
         aria-label={ui.common.themeToggleLight} data-label-to-dark={ui.common.themeToggleLight} data-label-to-light={ui.common.themeToggleDark}>
         <i class="fa-solid fa-sun theme-toggle__icon--moon" aria-hidden="true"></i>

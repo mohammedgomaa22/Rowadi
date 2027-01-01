@@ -4,10 +4,10 @@ import { siteData } from '../lib/content/site.mjs';
 import '../css/site.css';
 import Footer from './Footer.astro';
 import ErrorHeader from './ErrorHeader.astro';
-const data = siteData(Astro.props.locale);
+const data = siteData(Astro.props.locale, 'error');
 const { locale, ui, homePath, launchPath } = data;
 ---
-<SiteLayout locale={locale} title={ui.notFound.title} description={ui.notFound.description} error>
+<SiteLayout locale={locale} seo={data.seo} error>
     <a href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-50 focus:bg-desertGold focus:text-midnight focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-xl font-bold">
       {ui.common.skipToContent}

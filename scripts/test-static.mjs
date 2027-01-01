@@ -74,6 +74,9 @@ for (const file of globSync('dist/**/*.{html,js,css}')) {
   const pattern = file.endsWith('.html') ? /(?:href|src)="([^"]+)"/g :
     file.endsWith('.css') ? /url\(["']?([^"')]+)["']?\)/g : /["']((?:\.\/|\/_astro\/)[\w.-]+\.(?:js|css))["']/g;
   for (const [,url] of source.matchAll(pattern)) {
+    if (file.endsWith('.html') && url.startsWith('#') && url !== '#top') {
+      assert(source.includes('id="' + url.slice(1) + '"'), file + ' → ' + url);
+    }
     if (/^(?:[a-z]+:|#|\/\/)/i.test(url)) continue;
     const path = url.split(/[?#]/)[0];
     const target = join(path.startsWith('/') ? 'dist' : dirname(file), path, path.endsWith('/') ? 'index.html' : '');
@@ -83,7 +86,7 @@ for (const file of globSync('dist/**/*.{html,js,css}')) {
 }
 const server = await preview({server:{host:'127.0.0.1'}, logLevel:'error'});
 try {
-  for (const path of ['/', '/en/', '/home/', '/en/home/', '/404.html', '/en/404.html', '/missing/', '/en/missing/', '/missing.js']) {
+  for (const path of ['/', '/en/', '/home/', '/en/home/', '/404.html', '/en/404.html', '/robots.txt', '/sitemap.xml', '/missing/', '/en/missing/', '/missing.js']) {
     const response = await fetch('http://127.0.0.1:' + server.port + path, {redirect:'manual'});
     assert.equal(response.status, path.includes('missing') ? 404 : 200, path);
     const html = await response.text();

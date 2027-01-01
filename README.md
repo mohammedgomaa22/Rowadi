@@ -1,5 +1,11 @@
 # Rowadi
 
+## Safe development
+
+Check `git status -sb` first. Use `git switch develop` for active work. Keep `main` for approved production releases only. Never commit, push, merge or deploy without explicit owner approval. A push to main can publish the website. Preserve the Cloudflare Pages production branch `main`, build command `npm run build` and output directory `dist`. Do not change Cloudflare, DNS or domain settings as part of development.
+
+## Local commands
+
 Run from the repository root with Node.js >=22.23.4 and npm >=9.6.5 (tested on Node 26.13.0 and npm 11.20.0).
 
 - `npm ci` installs the locked dependencies.
@@ -13,9 +19,9 @@ Run from the repository root with Node.js >=22.23.4 and npm >=9.6.5 (tested on N
 | Home preview | /home/ | /en/home/ |
 | Error document | /404.html | /en/404.html |
 
-Use trailing slashes for directory links. The home language control links the two previews. Unavailable destinations remain disabled. Both previews and error documents emit `noindex` in HTML. Launch keeps its existing indexing behavior. Leave `VITE_SITE_ORIGIN` unset until an HTTPS origin is approved. Existing client canonical helpers are conditional. Full static SEO and routing belong to 00.05.
+Use trailing slashes for directory links. The home language control links the two previews. Unavailable destinations remain disabled. Both previews and error documents emit `noindex` in HTML. Only the two Coming Soon pages are indexable. Production uses https://rowadi.com. Set ROWADI_DEV_ORIGIN in the process environment only for development. The build ignores preview origins. See [SEO and release rules](docs/content.md) before changing routes.
 
-In local dev and preview, slashless directory requests return 404. Missing pages (including English paths) and missing assets return HTTP 404 with Arabic fallback. Direct error files return 200 in preview. In dev the Arabic error document returns 404 and the English alias returns 200. [Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/) should use the closest 404.html. Verify nested fallback, URL normalization and HTTP status on the host before launch.
+In local dev and preview, slashless directory requests return 404. Missing pages (including English paths) and missing assets return HTTP 404 with Arabic fallback. Direct error files return 200 in preview. In dev the Arabic error document returns 404 and the English alias returns 200. [Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/) should use the closest 404.html. Read-only checks against the existing 00.04 deployment returned 308 for /home, /en and /en/home to their slash forms, and for both 404.html paths to extensionless URLs. Unknown paths returned localized HTTP 404. Repeat on the approved deployment of 00.05 before relying on these host behaviors.
 
 ## Architecture
 
@@ -40,4 +46,4 @@ node scripts/test-services.mjs
 npm run test:isolation
 ```
 
-The three browser suites cover 42 route and viewport combinations, 32 home combinations and 28 services combinations. They include themes, keyboard and drawer behavior, motion, WebGL and fallbacks. `npm test` also builds and checks static HTML, HTTP status, local references and launch isolation. The isolation suite rebuilds a disposable copy under `.astro/` to check repeatability, Tailwind exclusions, translated edits, social links and draft containment.
+The three browser suites cover 42 route and viewport combinations, 32 home combinations and 28 services combinations. They include themes, keyboard and drawer behavior, motion, WebGL and fallbacks. `npm test` also builds and checks static HTML, HTTP status, local references and launch isolation. Run `node scripts/test-seo.mjs` after building for the SEO and route subset included in `npm test`. The isolation suite rebuilds a disposable copy under `.astro/` to check repeatability, Tailwind exclusions, translated edits, social links, draft containment and a temporary localized getStaticPaths release.

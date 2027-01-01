@@ -1,11 +1,9 @@
 import { initTheme } from './modules/theme.js';
 import { initLayoutExtras } from './modules/layout.js';
-import { applyCanonicalLink } from './modules/site-config.js';
 import { initStudioHeader } from './modules/studio-header.js';
 
 initTheme();
 initLayoutExtras();
-applyCanonicalLink(document.documentElement.lang === 'en' ? '/en/home/' : '/home/');
 const header = initStudioHeader();
 const art = document.querySelector('[data-hero-art]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');

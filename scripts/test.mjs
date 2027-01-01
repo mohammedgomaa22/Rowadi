@@ -1,5 +1,6 @@
 import { chromium } from 'playwright-core';
 import { preview } from 'astro';
+import { officialOrigin } from '../src/lib/seo/routes.mjs';
 import assert from 'node:assert/strict';
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'msedge' });
@@ -22,6 +23,8 @@ try {
         }));
         await page.locator('#preloader').waitFor({ state: 'hidden' });
         assert.equal(await page.locator('html').getAttribute('lang'), mode === 'en' ? 'en' : 'ar');
+        assert.deepEqual(await page.locator('link[rel="canonical"]').evaluateAll(nodes => nodes.map(n => n.href)),
+          path === '404.html' ? [] : [officialOrigin + new URL(origin + path).pathname]);
         for (const [width, height] of [[320,568],[375,812],[430,932],[768,1024],[900,700],[1024,768],[1440,900]]) {
           await page.setViewportSize({ width, height });
           if (path && width < (path === 'home/' ? 1100 : 900)) {

@@ -129,7 +129,7 @@ const models = {
   services: { shared: ['key','order','technologies','artwork'], required: 'title summary slug', optional: 'description' },
   packages: { shared: ['serviceId','order','availability','pricing'], required: 'name description', extra: ['features'] },
   products: { shared: ['type','pricing','availability','media'], required: 'name description slug' },
-  projects: { shared: ['serviceIds','media','url'], required: 'title description' },
+  projects: { shared: ['serviceIds','media','url'], required: 'title description', optional: 'slug' },
   categories: { required: 'name slug description' },
   posts: { shared: ['categoryId','featuredImage'], required: 'title slug excerpt publishedAt', optional: 'updatedAt', extra: ['body'] },
 };
@@ -167,7 +167,7 @@ export function validateEntities(data) {
       if (kind === 'pages' || kind === 'services') {
         assert(!keys.has(entity.key), 'Duplicate key');
         keys.add(entity.key);
-        if (kind === 'pages') assert.equal(entity.key, 'home');
+        if (kind === 'pages') assert(['home','services','products'].includes(entity.key), 'Invalid page key');
         else {
           assert(isId(entity.key) && Object.hasOwn(artwork, entity.key) && artwork[entity.key] === entity.artwork, 'Invalid artwork or service');
           assert(entity.technologies?.length, 'Missing technologies');
@@ -201,7 +201,10 @@ export function validateEntities(data) {
             assert(isSlug(slug) && !slugs.has(unique), 'Invalid or duplicate slug');
             slugs.add(unique);
           }
-          if (kind === 'pages') {
+          if (kind === 'pages' && entity.key !== 'home') {
+            assert(!('hero' in copy || 'services' in copy), 'Unexpected listing fields');
+          }
+          if (kind === 'pages' && entity.key === 'home') {
             if (live || 'hero' in copy) fields(copy.hero, 'eyebrow headline headlineAccent text start explore value1 value2 value3 value4');
             if (live || 'services' in copy) fields(copy.services, 'eyebrow heading accent description');
           }

@@ -7,9 +7,9 @@ import StudioHeader from './StudioHeader.astro';
 import Hero from './Hero.astro';
 import Services from './Services.astro';
 const data = siteData(Astro.props.locale);
-const { locale, ui, home } = data;
+const { locale, ui } = data;
 ---
-<SiteLayout locale={locale} title={home.title} description={home.description}>
+<SiteLayout locale={locale} seo={data.seo}>
     <a href="#main-content" class="studio-skip">{ui.common.skipToContent}</a>
     <StudioHeader {...data} />
     <main id="main-content" class="site-main" tabindex="-1">

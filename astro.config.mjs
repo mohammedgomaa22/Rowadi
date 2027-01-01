@@ -1,10 +1,10 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@tailwindcss/vite';
-import { loadEnv } from 'vite';
-import launch, { launchDev } from './scripts/launch.mjs';
+import { officialOrigin } from './src/lib/seo/routes.mjs';
+import launch from './scripts/launch.mjs';
 
-const mode = process.env.NODE_ENV === 'development' ? 'development' : 'production';
 export default defineConfig({
+  site: officialOrigin,
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'never' },
@@ -12,8 +12,7 @@ export default defineConfig({
   compressHTML: false,
   integrations: [launch],
   vite: {
-    plugins: [launchDev, tailwind()],
-    define: { 'import.meta.env.VITE_SITE_ORIGIN': JSON.stringify(loadEnv(mode, process.cwd(), 'VITE_SITE_ORIGIN').VITE_SITE_ORIGIN || '') },
+    plugins: [tailwind()],
     server: { fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/src/content/local/**'] } },
   },
 });

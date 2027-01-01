@@ -1,5 +1,6 @@
 ---
-const { locale, title, description, error = false } = Astro.props;
+import SeoHead from '../components/SeoHead.astro';
+const { locale, seo, error = false } = Astro.props;
 ---
 <!doctype html>
 <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-locale={locale} data-theme="light" class={error ? 'scroll-smooth' : undefined}>
@@ -11,9 +12,7 @@ const { locale, title, description, error = false } = Astro.props;
     } catch {}
   </script>
   <meta name="viewport" content={'width=device-width, initial-scale=1' + (error ? ', minimum-scale=1' : '')} />
-  <title>{title}</title>
-  <meta name="description" content={description} />
-  <meta name="robots" content="noindex" />
+  <SeoHead page={seo} />
   <meta name="theme-color" content="#FAF8F5" />
   <link rel="icon" type="image/png" href="/logo/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />

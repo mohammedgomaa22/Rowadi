@@ -2,7 +2,9 @@
 Build a bilingual marketing and lead-generation site for a digital studio serving Egypt and Gulf markets. Preserve approved copy, design, accessibility and behavior. Keep code comments in English.
 
 ## Boundaries
-- Completed through 00.04 (Astro Static migration). 00.05 is pending owner approval. Run node scripts/test-provider.mjs with the content checks. Keep src/lib/content/provider.mjs out of browser code.
+- Keep main production-only. Use develop for active work. Check git status -sb and switch to develop before edits. No commit, push, merge or deployment without explicit owner approval. Keep Cloudflare Pages on main, npm run build and dist.
+- Read the SEO and release rules in docs/content.md. Only / and /en/ are indexable. Keep home previews noindex. Publication alone never authorizes a public route.
+- 00.05 (static SEO and route foundation) is implemented locally on develop, pending owner review. 00.06 (CMS and publishing architecture) has not started. Run node scripts/test-provider.mjs with the content checks. Keep src/lib/content/provider.mjs out of browser code.
 - Work only on the phase authorized by the owner. Never install dependencies, migrate frameworks, redesign, commit or push without explicit approval. Preserve unrelated user edits.
 - Do not modify Coming Soon (/), its assets or behavior, original logo or favicon. Protect the approved desktop header, mobile drawer, hero, Three.js artwork, services, footer, both themes and reduced motion. Test shared CSS changes against launch.
 - Astro Static generates one dist for /, /home/, /404.html and /en/ equivalents. See README for commands and local HTTP behavior. Keep scripts/launch.mjs isolated and register Tailwind sources explicitly in main.css and site.css.
@@ -16,4 +18,4 @@ Build a bilingual marketing and lead-generation site for a digital studio servin
 - Enforce authorization server-side and RLS when integrated. Keep private data, secrets, hooks and confidential drafts out of Git. Local draft records may contain already approved public labels. Never publish draft records. Escape by context, validate URLs and restrict tracking to known IDs. No editor-provided scripts or raw markup.
 
 ## Verification
-Check Git status and baseline before edits. Run node scripts/test-content.mjs, npm run lint, npm test (unified build, static and browser regressions), node scripts/test-home.mjs, node scripts/test-services.mjs and npm run test:isolation. Inspect generated HTML, assets and both languages at mobile and desktop widths in both themes. Review final diff including new files. Report scope, changes, evidence, failures, assumptions and deferred work. Stop at the phase boundary.
+Check Git status and baseline before edits. Run node scripts/test-content.mjs, npm run lint, npm test (unified build, static, SEO and browser regressions), node scripts/test-home.mjs, node scripts/test-services.mjs and npm run test:isolation. Inspect generated HTML, assets and both languages at mobile and desktop widths in both themes. Review final diff including new files. Report scope, changes, evidence, failures, assumptions and deferred work. Stop at the phase boundary.

@@ -11,9 +11,9 @@ const read = file => readFileSync(join(root, file), 'utf8');
 const write = (file, value) => writeFileSync(join(root, file), value);
 function build() {
   execFileSync(process.execPath, [resolve('node_modules/astro/bin/astro.mjs'), 'build'], {
-    cwd: root, env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' }, stdio: 'inherit',
+    cwd: root, env: { ...process.env, ROWADI_DEV_ORIGIN: 'https://preview.pages.dev', VITE_SITE_ORIGIN: 'https://preview.pages.dev', ASTRO_TELEMETRY_DISABLED: '1' }, stdio: 'inherit',
   });
-  const paths = globSync('dist/**/*', { cwd: root }).filter(f => /\.(html|js|css|png|woff2)$/.test(f));
+  const paths = globSync('dist/**/*', { cwd: root }).filter(f => /\.(html|js|css|png|woff2|xml|txt)$/.test(f));
   return Object.fromEntries(paths.map(f => [f,createHash('sha256').update(readFileSync(join(root,f))).digest('hex')]));
 }
 
@@ -22,6 +22,7 @@ try {
     cpSync(path, join(root,path), { recursive: true });
   }
   const before = build();
+  assert.doesNotMatch(read('dist/index.html') + read('dist/home/index.html') + read('dist/sitemap.xml'), /preview\.pages\.dev/);
   mkdirSync(join(root,'docs'));
   const tokens = 'filter p-0 bg-red-700 mt-[845px] z-[77777]';
   for (const file of ['docs/probe.md','AGENTS.md','scripts/test-probe.mjs']) write(file, '// ' + tokens);
@@ -55,6 +56,30 @@ try {
     }
   }
   console.log('Reproducibility, Tailwind isolation, launch, localized provider edits, social links and draft isolation passed');
+  // Exercise Astro getStaticPaths only in the disposable project.
+  const siteFile = 'src/lib/content/site.mjs';
+  write(siteFile, read(siteFile).replace('createRegistry(content)',
+    "createRegistry(content, { templates:['services'], releases:['services:svc-01:ar'] })"));
+  mkdirSync(join(root,'src/pages/services'));
+  write('src/pages/services/[slug].astro', `---
+import { registry, seoPages } from '../../lib/content/site.mjs';
+import SeoHead from '../../components/SeoHead.astro';
+export function getStaticPaths() {
+  return registry.staticPaths('services', 'ar');
+}
+const { route } = Astro.props;
+const page = seoPages().find(p => p.route.path === route.path);
+---
+<html lang="ar" dir="rtl"><head><SeoHead page={page} /></head><body>{route.entity.title}</body></html>`);
+  edit('src/content/local/services.json', items => { items.find(item => item.id === 'svc-01').translations.ar.slug = 'خدمة'; });
+  const service = JSON.parse(read('src/content/local/services.json')).find(s => s.id === 'svc-01');
+  const slug = service.translations.ar.slug;
+  const dynamic = build();
+  assert.equal(Object.keys(dynamic).filter(file => file.endsWith('.html')).length, 7);
+  assert(read('dist/services/' + slug + '/index.html').includes(service.translations.ar.title));
+  assert(read('dist/sitemap.xml').includes('/services/' + encodeURIComponent(slug) + '/</loc>'));
+  assert.doesNotMatch(read('dist/sitemap.xml'), /\/en\/services\//);
+  console.log('Isolated Astro getStaticPaths and single-translation release passed');
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

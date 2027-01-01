@@ -9,7 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "lint": "node scripts/lint.mjs",
-    "test": "npm run build && node scripts/test-static.mjs && node scripts/test.mjs",
+    "test": "npm run build && node scripts/test-static.mjs && node scripts/test-seo.mjs && node scripts/test.mjs",
     "test:isolation": "node scripts/test-isolation.mjs"
   },
   "repository": {

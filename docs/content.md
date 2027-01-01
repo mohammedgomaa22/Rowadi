@@ -1,4 +1,4 @@
-# Rowadi content contracts and provider · 00.04
+# Rowadi content contracts and provider · 00.05
 
 Run `node scripts/test-content.mjs` at the repository root. The executable contracts in `src/lib/content/contracts.mjs` operate on supplied objects only. Tests read local files. Astro renders approved fields into static HTML.
 
@@ -18,11 +18,11 @@ Collections are arrays. IDs are permanent, globally unique lower-case ASCII toke
 | File | Shared fields | Published translation |
 | --- | --- | --- |
 | settings.json | Singleton with defaultLocale ar, locales ar/en, brandMark, contact (international phone, WhatsApp URL, optional email), social HTTPS links, tracking | Both locales require brand, description, footer (brandBlurb, ctaEyebrow, ctaHeading, ctaAccent), technology labels, seo defaults |
-| pages.json | id, key (currently home only) | title, description, hero (eyebrow, headline, headlineAccent, text, start, explore, value1–4), services (eyebrow, heading, accent, description) |
+| pages.json | id, key (home, services or products) | title, description. Home also requires hero (eyebrow, headline, headlineAccent, text, start, explore, value1–4), services (eyebrow, heading, accent, description) |
 | services.json | id, unique key, positive order, technologies, artwork key mapped to existing SVG | title, summary, slug, optional detailed description |
 | packages.json | id, serviceId, positive order, availability, pricing required for publication | name, description, features array. Support uses the maintenance service ID |
 | products.json | id, type (salla-themes, domains, hosting, digital-templates), availability, media array, optional pricing | name, description, slug |
-| projects.json | id, serviceIds array with a service for publication, media array, optional HTTPS url | title, description |
+| projects.json | id, serviceIds array with a service for publication, media array, optional HTTPS url | title, description, optional slug |
 | blog/categories.json | id | name, slug, description |
 | blog/posts.json | id, one categoryId and featuredImage required for publication | title, slug, excerpt, body, publishedAt, optional updatedAt |
 | redirects.json | source, destination, type, enabled | No translations. Use explicit paths for each locale |
@@ -38,10 +38,10 @@ Use a small portable array of plain text blocks for article bodies. Initial type
 ## Routing, SEO and safety
 
 - Arabic uses the default root, English /en/. Join translations by ID. Never fill English URLs with Arabic text. Skip absent and draft translations. Reject incomplete published data. Generate reciprocal hreflang only between published routable variants.
-- Slugs are one NFC lower-case Unicode segment with letters or numbers separated by single hyphens. Reject reserved category, page, tag and author. Check uniqueness by collection and locale including drafts. Validate final route collisions, aliases and encoded paths in 00.05.
-- Redirects use root-relative paths without queries or fragments, or HTTPS destinations. Allow 301/302/307/308 and boolean enabled. Reject duplicate sources and local self redirects after decoding and trimming trailing slashes. In 00.05 resolve absolute same-origin destinations against the deployment origin, reject cycles and conflicting live paths, review external destinations and flatten chains before export.
+- Slugs are one NFC lower-case Unicode segment with letters or numbers separated by single hyphens. Reject reserved category, page, tag and author. Check uniqueness by collection and locale including drafts. The registry also checks final paths and identities.
+- Redirects use root-relative paths without queries or fragments, or HTTPS destinations. Allow 301/302/307/308 and boolean enabled. Reject duplicate sources and local self redirects after decoding and trimming trailing slashes. See release rules below for static export.
 - SEO fields are optional title, description, canonical (approved HTTPS exception only), robots (index/noindex paired with follow/nofollow), ogTitle, ogDescription and image (media contract). Prefer localized overrides, then entity title/name and description/summary/excerpt, then localized site defaults and brand/description. OG falls back to resolved text and global image. Omit missing images. Generate self canonical from configured origin and path by default. Environment restrictions override editorial indexing. Keep 404 and previews out of search.
-- In 00.05 generate static head tags, language links, sitemap of indexable canonical URLs, robots.txt, redirects and structured data from validated page content. Do not store arbitrary JSON-LD.
+- Do not store arbitrary JSON-LD.
 - Tracking entries are ga4 (G- identifier), gtm (GTM- container), searchConsole (verification token only), metaPixel (numeric string). Each requires boolean enabled. An ID is mandatory when enabled. Syntax checks do not prove ownership. All are disabled. Later restrict provider code to developer templates, verify consent and market privacy requirements, and prevent duplicate tags through GTM. Search verification belongs in static metadata.
 
 ## Build-time content provider
@@ -84,7 +84,7 @@ Every locale argument requires exactly ar or en, including Arabic. There is no f
 | getRedirects() | Enabled records only in source order |
 | getTranslations(id) | getTranslations('svc-01') returns [{locale:'ar',slug:'web-development'}, {locale:'en',slug:'web-development'}]. Slug is null for a published page without a slug |
 
-Services and packages use ascending order. Posts use descending publication date. Break ties and order other entity lists by stable ID in code unit order. Translation lists follow ar then en. Missing IDs and all-draft entities yield no language entries. These are relationships only. Generating URLs requires a real destination in 00.05.
+Services and packages use ascending order. Posts use descending publication date. Break ties and order other entity lists by stable ID in code unit order. Translation lists follow ar then en. Missing IDs and all-draft entities yield no language entries. These are relationships only. Use the registry for approved destinations.
 
 ### Lifecycle and migration
 
@@ -97,3 +97,27 @@ The optional trusted loader passed to createContentProvider(load) must return pl
 ## Preservation baseline
 
 At b8c2028 the source index.html matches 08ab3b3 and the working tree (LF), SHA256 DAE4CE7EC5417675EED2BB400F8D6A73FF6DF4E7DE8CBDA16232771E4EBF1F43. Historical 4458AF0DB9365842A0F8D0E734036355C4528D4D420881C3980708A8E85180B8 matches none of the three index.html revisions inspected (including 96c1d39 and f182c92). Its origin remains unknown. Preserve the committed page. Verify shared CSS, JS, assets and browser behavior separately.
+
+## Release rules and SEO · 00.05
+
+The origin is defined once in `src/lib/seo/routes.mjs`. Production always uses `https://rowadi.com`. Only the dev command accepts the optional process variable `ROWADI_DEV_ORIGIN` with an HTTPS origin and no credentials, paths, www, localhost or pages.dev. Development uses noindex, an empty sitemap and Disallow all. Production ignores this variable and the retired VITE_SITE_ORIGIN. A static preview of a production build has production metadata.
+
+### Static routes
+
+`src/lib/content/site.mjs` creates a registry per build module graph from the validated provider. The only unconditional public routes are the protected launch pages. Both translated home previews remain publicly accessible with noindex. Error documents have no canonical. Keep drafts and private previews out of public files, even if marked noindex.
+
+- Resolve internal destinations with `registry.href(kind, id, locale)`. A null result means keep the control disabled. Resolve translations by kind and stable ID, never by copying a slug.
+- An empty policy is intentional. Future template approval enables a kind in `templates`. Independent `releases` entries are exact strings of the form `kind:id:locale`. Each requires a published translation from the provider. The optional `previews` list also requires an enabled template and development mode. Do not wire approval to an editor field or environment variable.
+- The registry provides services and products indexes via separate `services-index` and `products-index` approvals, published localized page records and nonempty collections. Reserved detail prefixes are `services/`, `products/`, `work/`, `blog/` and `blog/category/`, also under `en/`. A project can use a localized slug or its stable ID. IDs and artwork remain independent.
+- After a page design is approved, implement the matching `src/pages/services/[slug].astro` and `src/pages/en/services/[slug].astro` with `getStaticPaths()` returning `registry.staticPaths('services', 'ar')` or the English equivalent. Reuse a shared presentation component and look up SEO by the returned route path. Follow the same pattern for each approved prefix. For index templates use the approved index route and its page entity. Update the expected HTML inventory and regression cases with every release. The isolation test exercises an actual temporary Astro route. No detail template ships now.
+- At launch obtain owner approval before retiring the protected entry, moving home to the two language roots, resolving preview aliases and revising indexing. Update the registry, launch integration, links, tests and redirects together. Verify the intended output before any authorized production merge.
+
+### Head, sitemap and redirects
+
+`src/lib/seo/head.mjs` resolves localized entity SEO, entity text and localized defaults in that order. It escapes text and attributes for `src/components/SeoHead.astro` and the launch build hook. The latter retains the original title and description. Canonical overrides must equal the official self URL. Never enter a deployment origin as a shared canonical. Images require validated media with localized alt. No default social image has been approved. Only the approved brand and URL support Organization and WebSite JSON-LD on launch pages. Add other schema types only when visible facts and templates are approved.
+
+Only public, indexable URLs enter `sitemap.xml`. With two eligible translations both include self and reciprocal language alternates, with Arabic of the same entity as x-default. Singletons have no alternate block. `robots.txt` allows crawlers to read noindex and points to the sitemap. The build checks the generated HTML inventory and metadata before success.
+
+`src/lib/seo/redirects.mjs` validates enabled exact directory rules from the provider, normalizes encoded segments and emits both slash forms in Cloudflare Pages `_redirects` when needed. Reject protected paths, duplicate sources, self redirects, chains, loops, unpublished targets and unapproved external destinations. Replace a chain with reviewed direct rules in the source. External URLs require an exact developer allowlist entry. No rules are active. Astro preview does not emulate Cloudflare redirects. Test them on an authorized deployment.
+
+Phase 00.06 can plan CMS and publishing around the existing provider boundary. Keep editorial status, template approval and production release authorization separate.
