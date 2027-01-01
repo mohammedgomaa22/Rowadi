@@ -20,7 +20,7 @@ Collections are arrays. IDs are permanent, globally unique lower-case ASCII toke
 | settings.json | Singleton with defaultLocale ar, locales ar/en, brandMark, contact (international phone, WhatsApp URL, optional email), social HTTPS links, tracking | Both locales require brand, description, footer (brandBlurb, ctaEyebrow, ctaHeading, ctaAccent), technology labels, seo defaults |
 | pages.json | id, key (home, services or products) | title, description. Home also requires hero (eyebrow, headline, headlineAccent, text, start, explore, value1–4), services (eyebrow, heading, accent, description) |
 | services.json | id, unique key, positive order, technologies, artwork key mapped to existing SVG | title, summary, slug, optional detailed description |
-| packages.json | id, serviceId, positive order, availability, pricing required for publication | name, description, features array. Support uses the maintenance service ID |
+| packages.json | id, serviceId, positive order, availability, pricing required for publication | name, description, features array. Optional tagline, featureLabel, note, cta and paired optionLabel/options. Support uses the maintenance service ID |
 | products.json | id, type (salla-themes, domains, hosting, digital-templates), availability, media array, optional pricing | name, description, slug |
 | projects.json | id, serviceIds array with a service for publication, media array, optional HTTPS url | title, description, optional slug |
 | blog/categories.json | id | name, slug, description |
@@ -30,6 +30,8 @@ Collections are arrays. IDs are permanent, globally unique lower-case ASCII toke
 The four service keys are web-development, ecommerce, app-development and maintenance-support. Technology tokens match the approved chips. WooCommerce denotes the WordPress commerce stack. Do not add an extra chip. Empty arrays mean no approved records. Available, coming-soon and unavailable are commercial states (lower-case tokens). A published coming-soon announcement is possible. An available product can still have an incomplete translation.
 
 Pricing is one of quote (mode only), fixed or starting (nonnegative finite amount in major units plus upper-case ISO currency), or recurring (same amount and currency plus month/year interval). Omit unknown product pricing. Never infer a quote or zero price. A package can publish only with its service published in that language.
+
+The home preview displays available website quotes (svc-01) only. Its optional localized packages block contains heading, description, help, closing, message, contact and note. Omit the section when no matching offers or section copy exist. Keep optional extras separate from included features. Run `node scripts/test-packages.mjs` after building.
 
 Media uses src (root-relative asset path or HTTPS URL), optional positive integer width and height, translations with nonempty alt and optional caption for each published use. Reuse one asset across languages. Validate actual assets and delivery policies before publication. No upload backend here.
 

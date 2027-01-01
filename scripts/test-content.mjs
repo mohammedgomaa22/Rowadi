@@ -58,6 +58,7 @@ assert.throws(() => validateRedirects([{...redirect,destination:'//example.org'}
 
 const sample = structuredClone(data);
 const published = {status:'published',name:'x',description:'x'};
+sample.packages.length = 0;
 sample.packages.push({id:'test-a', serviceId:data.services[3].id, order:1, availability:'available',
   pricing:{mode:'quote'}, translations:{ar:{...published,features:[]},en:{status:'draft'}}});
 sample.categories.push({id:'test-b', translations:{ar:{...published,slug:'x'}}});

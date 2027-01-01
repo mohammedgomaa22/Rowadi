@@ -5,6 +5,7 @@ import '../css/home.css';
 import Footer from './Footer.astro';
 import StudioHeader from './StudioHeader.astro';
 import Hero from './Hero.astro';
+import Packages from './Packages.astro';
 import Services from './Services.astro';
 const data = siteData(Astro.props.locale);
 const { locale, ui } = data;
@@ -15,6 +16,7 @@ const { locale, ui } = data;
     <main id="main-content" class="site-main" tabindex="-1">
       <Hero {...data} />
       <Services {...data} />
+      <Packages {...data} />
     </main>
     <Footer {...data} showCTA />
     <script src="../js/home.js"></script>

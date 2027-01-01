@@ -25,7 +25,16 @@
           "accent": "لكل مرحلة من نمو أعمالك.",
           "description": "نقدم مجموعة من الخدمات التقنية التي تساعدك على إطلاق مشروعك الرقمي، وتطوير أعمالك الحالية، وبناء حلول تتناسب مع احتياجاتك وأهدافك."
         },
-        "seo": {}
+        "seo": {},
+        "packages": {
+          "heading": "باقات مرنة تناسب طموح مشروعك",
+          "description": "سواء كنت تبدأ مشروعك أو تطور حضور شركتك الرقمي، نوفر لك حلولًا لتطوير المواقع الإلكترونية تناسب أهدافك واحتياجاتك، مع إمكانية اختيار WordPress أو البرمجة الخاصة حسب طبيعة المشروع.",
+          "help": "اختر الباقة الأقرب لاحتياجاتك، وسنساعدك في تحديد التفاصيل والحل التقني المناسب.",
+          "closing": "مش متأكد أي باقة مناسبة لمشروعك؟",
+          "message": "شاركنا فكرتك ومتطلباتك، وسنساعدك في اختيار الحل المناسب وإعداد عرض سعر مخصص.",
+          "contact": "تواصل معنا",
+          "note": "تُحدد تفاصيل التنفيذ، والتقنية المستخدمة، والمميزات المشمولة، والتكلفة، والمدة المتوقعة في عرض السعر النهائي بعد مراجعة متطلبات المشروع. الإضافات الاختيارية ليست مشمولة تلقائيًا وقد تؤثر على التكلفة والمدة."
+        }
       },
       "en": {
         "status": "published",
@@ -49,7 +58,16 @@
           "accent": "for Every Stage of Your Business Growth.",
           "description": "We provide a range of technology services to help you launch your digital project, develop your existing business, and build solutions tailored to your needs and goals."
         },
-        "seo": {}
+        "seo": {},
+        "packages": {
+          "heading": "Flexible Packages Built Around Your Ambitions",
+          "description": "Whether you're launching a new venture or strengthening your company's digital presence, we offer website development solutions tailored to your goals and requirements, using WordPress or custom development based on your project's needs.",
+          "help": "Choose the package that best matches your needs, and we'll help define the scope and technology.",
+          "closing": "Not sure which package is right for you?",
+          "message": "Tell us about your project and requirements. We'll help you choose the right approach and prepare a tailored quotation.",
+          "contact": "Contact Us",
+          "note": "The final quotation defines the implementation scope, technology, included features, estimated timeline, and pricing after reviewing project requirements. Optional add-ons are not automatically included and may affect the cost and delivery schedule."
+        }
       }
     }
   }

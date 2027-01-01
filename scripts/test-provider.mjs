@@ -11,6 +11,23 @@ const raw = await loadLocalContent();
 const provider = await createContentProvider();
 const ids = records => records.map(r => r.id);
 
+test('website packages preserve quote scope and filter drafts per language', async () => {
+  const data = structuredClone(raw);
+  for (const locale of ['ar','en']) {
+    const offers = provider.getPackages(locale, { serviceId: 'svc-01' });
+    assert.deepEqual(offers.map(p => p.features.length), [5,7,8,7]);
+    assert.deepEqual(offers.map(p => p.options?.length), [4,3,3,undefined]);
+    for (const offer of offers) assert.deepEqual(offer.pricing, {mode:'quote'});
+  }
+  data.entities.packages[0].translations.en.status = 'draft';
+  const partial = await createContentProvider(() => data);
+  assert.equal(partial.getPackages('en').length, 3);
+  assert.equal(partial.getPackages('ar').length, 4);
+  data.entities.packages = [];
+  const empty = await createContentProvider(() => data);
+  for (const locale of ['ar','en']) assert.deepEqual(empty.getPackages(locale), []);
+});
+
 test('local files, fixed menu labels, localized settings, UI, pages and services', async () => {
   for (const locale of ['ar','en']) {
     const ui = provider.getUIDictionary(locale);
@@ -28,7 +45,8 @@ test('local files, fixed menu labels, localized settings, UI, pages and services
     assert.deepEqual(provider.getProducts(locale), []);
     assert.equal(provider.getProductBySlug('domains', locale), null);
     assert.deepEqual(provider.getTranslations('prod-01'), []);
-    for (const method of ['getPackages','getProjects','getBlogPosts','getBlogCategories']) {
+    assert.deepEqual(ids(provider.getPackages(locale)), ['pkg-web-01','pkg-web-02','pkg-web-03','pkg-web-04']);
+    for (const method of ['getProjects','getBlogPosts','getBlogCategories']) {
       assert.deepEqual(provider[method](locale), []);
     }
   }
@@ -66,6 +84,7 @@ test('missing files, malformed JSON, fresh initialization and no query-time read
 function fixture() {
   const data = structuredClone(raw);
   const { services, packages, products, projects, posts, categories } = data.entities;
+  packages.length = 0;
   services.reverse();
   services[0].translations.en = {status:'draft',title:'PRIVATE'};
   delete services[1].translations.en;

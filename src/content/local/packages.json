@@ -1,1 +1,220 @@
-[]
+[
+  {
+    "id": "pkg-web-01",
+    "serviceId": "svc-01",
+    "order": 1,
+    "availability": "available",
+    "pricing": {
+      "mode": "quote"
+    },
+    "translations": {
+      "ar": {
+        "status": "published",
+        "name": "الانطلاقة (Starter)",
+        "tagline": "ابدأ حضورك الرقمي بثقة.",
+        "description": "حل مناسب للأفراد والمشروعات الناشئة التي تحتاج موقعًا بسيطًا واحترافيًا للتعريف بنشاطها والتواصل مع عملائها.",
+        "featureLabel": "المميزات الأساسية",
+        "features": [
+          "صفحة هبوط أو موقع تعريفي بسيط.",
+          "تصميم متجاوب مع الموبايل والتابلت والكمبيوتر.",
+          "وسيلة تواصل مباشرة ونموذج تواصل أو ربط واتساب وفق المتطلبات.",
+          "تهيئة SEO الأساسية.",
+          "تصميم يتناسب مع هوية النشاط التجاري."
+        ],
+        "options": [
+          "ربط Google Analytics وGoogle Search Console.",
+          "لوحة لإدارة المحتوى.",
+          "لغة إضافية.",
+          "وظائف أو تكاملات خاصة."
+        ],
+        "optionLabel": "إضافات اختيارية",
+        "cta": "اطلب عرض سعر"
+      },
+      "en": {
+        "status": "published",
+        "name": "Starter",
+        "tagline": "Build your online presence with confidence.",
+        "description": "An ideal starting point for individuals, startups, and small businesses that need a professional website to introduce their brand and connect with customers.",
+        "featureLabel": "Core Features",
+        "features": [
+          "A landing page or simple informational website.",
+          "Responsive design across desktop, tablet, and mobile.",
+          "Contact options, including a form or WhatsApp integration as required.",
+          "Basic SEO setup.",
+          "Design aligned with your brand identity."
+        ],
+        "options": [
+          "Google Analytics and Google Search Console setup.",
+          "Content management capabilities.",
+          "Additional language support.",
+          "Custom functionality or integrations."
+        ],
+        "optionLabel": "Optional Add-ons",
+        "cta": "Request a Quote"
+      }
+    }
+  },
+  {
+    "id": "pkg-web-02",
+    "serviceId": "svc-01",
+    "order": 2,
+    "availability": "available",
+    "pricing": {
+      "mode": "quote"
+    },
+    "translations": {
+      "ar": {
+        "status": "published",
+        "name": "الأعمال (Business)",
+        "tagline": "موقع احترافي يعكس قوة أعمالك.",
+        "description": "مناسب للشركات والمشروعات التي تحتاج موقعًا متعدد الصفحات يعرض خدماتها وأعمالها ويسهّل تواصل العملاء معها.",
+        "featureLabel": "المميزات الأساسية",
+        "features": [
+          "موقع متعدد الصفحات حسب نطاق العمل.",
+          "تصميم متجاوب ومتوافق مع هوية الشركة.",
+          "صفحات للتعريف بالشركة وخدماتها وأعمالها.",
+          "نماذج تواصل وربط واتساب.",
+          "تهيئة SEO الأساسية.",
+          "ربط Google Analytics وGoogle Search Console عند الحاجة.",
+          "إمكانية إدارة المحتوى بحسب التقنية والمتطلبات المتفق عليها."
+        ],
+        "options": [
+          "دعم لغة إضافية.",
+          "تكاملات API ووظائف مخصصة.",
+          "صفحات أو أقسام إضافية خارج النطاق المتفق عليه."
+        ],
+        "optionLabel": "إضافات اختيارية",
+        "cta": "اطلب عرض سعر"
+      },
+      "en": {
+        "status": "published",
+        "name": "Business",
+        "tagline": "A professional website that represents your business.",
+        "description": "Designed for companies that need a multi-page website to showcase their services, present their work, and make it easier for customers to get in touch.",
+        "featureLabel": "Core Features",
+        "features": [
+          "A multi-page website based on the agreed scope.",
+          "Responsive, brand-aligned design.",
+          "Company, services, and portfolio sections.",
+          "Contact forms and WhatsApp integration.",
+          "Basic SEO setup.",
+          "Google Analytics and Search Console integration when needed.",
+          "Content management options based on the selected technology and agreed requirements."
+        ],
+        "options": [
+          "Additional language support.",
+          "API integrations and custom functionality.",
+          "Additional pages or sections beyond the agreed scope."
+        ],
+        "optionLabel": "Optional Add-ons",
+        "cta": "Request a Quote"
+      }
+    }
+  },
+  {
+    "id": "pkg-web-03",
+    "serviceId": "svc-01",
+    "order": 3,
+    "availability": "available",
+    "pricing": {
+      "mode": "quote"
+    },
+    "translations": {
+      "ar": {
+        "status": "published",
+        "name": "الاحترافية (Professional)",
+        "tagline": "حل أكثر تطورًا لأعمال تتوسع باستمرار.",
+        "description": "للشركات التي تحتاج موقعًا بمحتوى أوسع، وإدارة أكثر مرونة، وإمكانية الربط بخدمات وأنظمة خارجية.",
+        "featureLabel": "المميزات الأساسية",
+        "features": [
+          "نطاق تطوير موسع بناءً على متطلبات المشروع.",
+          "تصميم متجاوب ومتوافق مع الهوية.",
+          "صفحات وأقسام متعددة.",
+          "نماذج تواصل وواتساب.",
+          "تهيئة SEO الأساسية.",
+          "ربط أدوات التحليل ومتابعة الأداء عند الحاجة.",
+          "لوحة لإدارة المحتوى وفق التقنية والنطاق المتفق عليه.",
+          "تهيئة الموقع لدعم خصائص إضافية مستقبلًا حسب بنيته التقنية."
+        ],
+        "options": [
+          "دعم أكثر من لغة.",
+          "تكاملات API مع أنظمة خارجية.",
+          "وظائف تفاعلية أو مكونات مخصصة."
+        ],
+        "optionLabel": "خيارات حسب نطاق المشروع",
+        "cta": "اطلب عرض سعر"
+      },
+      "en": {
+        "status": "published",
+        "name": "Professional",
+        "tagline": "Advanced solutions for growing businesses.",
+        "description": "Built for companies requiring a broader website experience, flexible content management, and opportunities to integrate with external services and systems.",
+        "featureLabel": "Core Features",
+        "features": [
+          "An expanded website scope tailored to project requirements.",
+          "Responsive, brand-aligned design.",
+          "Multiple pages and sections.",
+          "Contact forms and WhatsApp integration.",
+          "Basic SEO setup.",
+          "Analytics and performance tracking integration when needed.",
+          "Content management functionality based on the agreed technology and scope.",
+          "A technical foundation that can accommodate future enhancements where appropriate."
+        ],
+        "options": [
+          "Multilingual support.",
+          "API integrations with external systems.",
+          "Custom interactive features and components."
+        ],
+        "optionLabel": "Scope-Dependent Options",
+        "cta": "Request a Quote"
+      }
+    }
+  },
+  {
+    "id": "pkg-web-04",
+    "serviceId": "svc-01",
+    "order": 4,
+    "availability": "available",
+    "pricing": {
+      "mode": "quote"
+    },
+    "translations": {
+      "ar": {
+        "status": "published",
+        "name": "حل مخصص (Custom)",
+        "tagline": "مشروعك مختلف؟ نبني الحل المناسب له.",
+        "description": "للمشروعات التي تحتاج تجربة رقمية خاصة، أو وظائف وتكاملات تتجاوز نطاق الباقات القياسية.",
+        "featureLabel": "نطاق العمل المحتمل",
+        "features": [
+          "دراسة احتياجات المشروع وأهدافه.",
+          "اقتراح التقنية المناسبة.",
+          "تصميم تجربة المستخدم والواجهات وفق المتطلبات.",
+          "تطوير وظائف مخصصة.",
+          "تكاملات API وربط أنظمة خارجية.",
+          "لوحات تحكم أو إدارة محتوى مخصصة عند الحاجة.",
+          "تحديد مراحل تنفيذ واضحة تناسب طبيعة المشروع."
+        ],
+        "note": "جميع الوظائف والمخرجات يتم تحديدها بعد دراسة المتطلبات والاتفاق على نطاق العمل.",
+        "cta": "ناقش مشروعك"
+      },
+      "en": {
+        "status": "published",
+        "name": "Custom",
+        "tagline": "Have a unique idea? Let's build the right solution.",
+        "description": "For projects that require tailored digital experiences, specialized functionality, or integrations beyond standard website packages.",
+        "featureLabel": "Potential Scope",
+        "features": [
+          "Project discovery and requirements analysis.",
+          "Technology selection and recommendations.",
+          "UI/UX design tailored to project needs.",
+          "Custom functionality development.",
+          "API integrations and external system connections.",
+          "Custom dashboards or content management solutions when required.",
+          "A structured implementation plan based on project complexity."
+        ],
+        "note": "All features, deliverables, and implementation details are defined after reviewing the project requirements.",
+        "cta": "Discuss Your Project"
+      }
+    }
+  }
+]

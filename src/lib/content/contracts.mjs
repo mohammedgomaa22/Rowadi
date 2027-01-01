@@ -125,9 +125,9 @@ export function validateSettings(site) {
 
 // Shared and localized field lists constrain the model even for partial drafts.
 const models = {
-  pages: { shared: ['key'], required: 'title description', extra: ['hero','services'] },
+  pages: { shared: ['key'], required: 'title description', extra: ['hero','services','packages'] },
   services: { shared: ['key','order','technologies','artwork'], required: 'title summary slug', optional: 'description' },
-  packages: { shared: ['serviceId','order','availability','pricing'], required: 'name description', extra: ['features'] },
+  packages: { shared: ['serviceId','order','availability','pricing'], required: 'name description', optional: 'tagline featureLabel optionLabel note cta', extra: ['features','options'] },
   products: { shared: ['type','pricing','availability','media'], required: 'name description slug' },
   projects: { shared: ['serviceIds','media','url'], required: 'title description', optional: 'slug' },
   categories: { required: 'name slug description' },
@@ -202,10 +202,11 @@ export function validateEntities(data) {
             slugs.add(unique);
           }
           if (kind === 'pages' && entity.key !== 'home') {
-            assert(!('hero' in copy || 'services' in copy), 'Unexpected listing fields');
+            assert(!('hero' in copy || 'services' in copy || 'packages' in copy), 'Unexpected listing fields');
           }
           if (kind === 'pages' && entity.key === 'home') {
             if (live || 'hero' in copy) fields(copy.hero, 'eyebrow headline headlineAccent text start explore value1 value2 value3 value4');
+            if ('packages' in copy) fields(copy.packages, 'heading description help closing message contact note');
             if (live || 'services' in copy) fields(copy.services, 'eyebrow heading accent description');
           }
           if (live && kind === 'projects') {
@@ -216,6 +217,8 @@ export function validateEntities(data) {
           if (kind === 'packages') {
             if (live) assert(service.translations[locale]?.status === 'published', 'Service unavailable');
             if (live || 'features' in copy) list(copy.features, text);
+            if ('options' in copy) list(copy.options, text);
+            assert(Boolean(copy.optionLabel) === ('options' in copy), 'Incomplete package options');
           }
           if (kind === 'projects' || kind === 'products') list(entity.media, item => media(item, live && locale));
           if (kind === 'posts') {

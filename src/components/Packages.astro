@@ -1,0 +1,47 @@
+---
+import { content } from '../lib/content/site.mjs';
+const { locale, home, site, ui } = Astro.props;
+const copy = home.packages;
+const offers = content.getPackages(locale, { serviceId: 'svc-01' })
+  .filter(item => item.availability === 'available' && item.pricing.mode === 'quote');
+const contact = site.contact.whatsapp;
+---
+{copy && offers.length > 0 && (
+  <section id="packages" aria-labelledby="packages-heading">
+    <header>
+      <h2 id="packages-heading">{copy.heading}</h2>
+      <p>{copy.description}</p>
+    </header>
+    <p class="guide">{copy.help}</p>
+    {offers.map((item, index) => (
+      <details open={index === 0}>
+        <summary>
+          <span class="serial" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <strong>{item.name}</strong>
+          <span class="tag">{item.tagline}</span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="scope">
+          <div>
+            <p>{item.description}</p>
+            {item.note && <p class="condition">{item.note}</p>}
+          </div>
+          <div>
+            {item.featureLabel && <h3>{item.featureLabel}</h3>}
+            <ul>{item.features.map(feature => <li>{feature}</li>)}</ul>
+          </div>
+          {item.options && <div class="options">
+            <h3>{item.optionLabel}</h3>
+            <ul>{item.options.map(option => <li>{option}</li>)}</ul>
+          </div>}
+          <a href={contact} aria-label={`${item.cta ?? ui.studioNav.quote} — ${item.name}`}>{item.cta ?? ui.studioNav.quote}</a>
+        </div>
+      </details>
+    ))}
+    <div class="closing">
+      <div><h3>{copy.closing}</h3><p>{copy.message}</p></div>
+      <a href={contact}>{copy.contact}</a>
+    </div>
+    <p class="terms">{copy.note}</p>
+  </section>
+)}
