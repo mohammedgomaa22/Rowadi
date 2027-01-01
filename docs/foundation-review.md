@@ -2,6 +2,14 @@
 
 Audit baseline `develop@70a8408`. The production branch remains `main`. These recommendations clarify the 00.06 proposals. They authorize no dashboard, database, workflow, code promotion or launch.
 
+## Dependency follow-up · 00.08
+
+At `develop@b74afe3`, npm still flags five packages across nine advisories. Astro 7.5.8 uses SVGO 4.1.0, which requires css-select ^6.0.0 and css-what ^7.0.0. css-select 6.0.0 requires domutils ^3.2.2 and css-what ^7.0.0. The first patched releases (domutils 4.1.0 and css-what 8.1.0) exceed those ranges. Keep the lockfile unchanged. Recheck upstream support before changing majors. Avoid forced overrides and npm's proposed Astro 5.15.9 downgrade.
+
+Astro loads SVGO lazily. No configured SVGO optimizer or tracked SVG inputs were found. Keep untrusted SVG, XML and selectors out of builds and development. Reassess before adding uploads or enabling optimization.
+
+The protected launch script loads shared utilities from `https://cdn.jsdelivr.net/gh/mohammedgomaa22/core-assets@main/global-utils.v2.js?v=<hour>`. A branch change can execute new code in the page without a Rowadi release. With separate approval, review the utility and pin a full commit SHA with integrity checking or vendor a reviewed copy locally. The hourly query only affects caching.
+
 ## Production boundary
 
 The public site is static. Keep its code independent of administrative sessions and database availability. Both launch entries are generated from the protected source. Both home previews are publicly readable. Never put sensitive draft material in them. A local dev server has additional restrictions and is unsuitable for exposure on the internet. A production build used for a branch preview retains production SEO metadata. Verify the actual preview hostname, access policy and response headers before sharing. [Pages previews](https://developers.cloudflare.com/pages/configuration/preview-deployments/) can be publicly reachable. Denying indexing does not restrict readers.
