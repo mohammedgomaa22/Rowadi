@@ -4,6 +4,8 @@ Design for review only. No accounts, permissions, infrastructure, application or
 
 ## Boundaries and decision
 
+The [00.07 review](foundation-review.md) compares the alternatives and records prerequisites for this proposal. Keep the current local JSON workflow until a separate implementation decision.
+
 Keep the public application Astro Static, Vanilla JavaScript, Tailwind v4, Three.js, GSAP and Motion. Visitors and crawlers fetch HTML, scripts, styles, brand files and released images from Pages. They need no database, Auth session or live CMS. Form submission is a separate voluntary request.
 
 Recommend a **separate small Node.js admin application** serving HTML forms, minimal browser JavaScript and same-origin API handlers on an isolated administrative origin. Reuse the existing Node contracts and provider in the trusted process. A static admin client with direct Supabase CRUD reduces hosting but still requires trusted publishing and media handlers, with more session and policy surface in the browser. A second full application framework adds tooling for a single operator. Start with forms and a small editor island only. Owner must choose hosting, cost and origin. Do not assume a continuously running free server. Keep production admin code and secrets outside the public Pages project and its previews.

@@ -120,4 +120,4 @@ Only public, indexable URLs enter `sitemap.xml`. With two eligible translations 
 
 `src/lib/seo/redirects.mjs` validates enabled exact directory rules from the provider, normalizes encoded segments and emits both slash forms in Cloudflare Pages `_redirects` when needed. Reject protected paths, duplicate sources, self redirects, chains, loops, unpublished targets and unapproved external destinations. Replace a chain with reviewed direct rules in the source. External URLs require an exact developer allowlist entry. No rules are active. Astro preview does not emulate Cloudflare redirects. Test them on an authorized deployment.
 
-Phase 00.06 can plan CMS and publishing around the existing provider boundary. Keep editorial status, template approval and production release authorization separate.
+The [CMS proposal](cms-architecture.md) and [foundation review](foundation-review.md) describe future use of the existing provider boundary. Keep editorial status, template approval and production release authorization separate.

@@ -54,6 +54,27 @@ try {
         console.log(mode, path || '/', '7 sizes checked');
       }
       await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(origin + '404.html');
+      const menuButton = page.locator('[data-nav-toggle]');
+      const mobileNav = page.locator('[data-nav-mobile]');
+      const openLabel = await menuButton.getAttribute('aria-label');
+      await menuButton.focus();
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Tab');
+      assert.ok(await mobileNav.locator('a').evaluate(el => el === document.activeElement));
+      await page.keyboard.press('Escape');
+      assert.ok(await menuButton.evaluate(el => el === document.activeElement));
+      assert.equal(await menuButton.getAttribute('aria-expanded'), 'false');
+      assert.equal(await menuButton.getAttribute('aria-label'), openLabel);
+      assert.ok(await mobileNav.isHidden());
+      await menuButton.click();
+      assert.ok(await mobileNav.isVisible());
+      await page.setViewportSize({ width: 900, height: 844 });
+      await page.waitForFunction(() => document.querySelector('[data-nav-toggle]').getAttribute('aria-expanded') === 'false');
+      await page.setViewportSize({ width: 899, height: 844 });
+      assert.ok(await mobileNav.isHidden());
+      assert.equal(await menuButton.getAttribute('aria-label'), openLabel);
       await page.evaluate(() => localStorage.removeItem('rowadi-theme'));
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: 900 });
@@ -76,7 +97,7 @@ try {
       const plain = await browser.newPage({ javaScriptEnabled: false });
       await plain.route('**/*', route => route.request().url().startsWith(base)
         ? route.continue() : route.abort());
-      for (const path of ['', 'home/']) {
+      for (const path of ['', 'home/', '404.html']) {
         await plain.goto(origin + path);
         assert.ok(await plain.locator('#preloader').isHidden());
         assert.ok(await plain.locator('h1').isVisible());

@@ -42,9 +42,20 @@ export function initNav() {
   const openLabel = toggle.getAttribute('data-label-open') || toggle.getAttribute('aria-label') || 'Open menu';
   const closeLabel = toggle.getAttribute('data-label-close') || 'Close menu';
 
-  toggle.addEventListener('click', () => {
-    const isOpen = mobileNav.classList.toggle('is-open');
+  function setOpen(isOpen) {
+    mobileNav.classList.toggle('is-open', isOpen);
     toggle.setAttribute('aria-expanded', String(isOpen));
     toggle.setAttribute('aria-label', isOpen ? closeLabel : openLabel);
+  }
+
+  toggle.addEventListener('click', () => setOpen(!mobileNav.classList.contains('is-open')));
+  toggle.closest('header').addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !mobileNav.classList.contains('is-open')) return;
+    event.preventDefault();
+    setOpen(false);
+    toggle.focus();
+  });
+  matchMedia('(min-width: 900px)').addEventListener('change', event => {
+    if (event.matches) setOpen(false);
   });
 }

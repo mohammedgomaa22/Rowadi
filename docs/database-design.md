@@ -4,6 +4,8 @@ Proposal only. No SQL, account, grants or secrets have been provisioned. Read wi
 
 ## Storage decisions
 
+The [00.07 review](foundation-review.md) treats these tables as a possible end state. Introduce only the relations required by each approved implementation step.
+
 Use a small relational identity table and one translation table. A single bilingual JSONB object maps easily to the provider, but concurrent saves replace both languages and slug uniqueness, blog sorting and independent transitions require expression indexes and more careful locks. Separate tables per type and language multiply the same forms and policies. Instead, key translations by ID and locale, index routing fields, and keep bounded type-specific structures in validated JSONB. Map back to the existing translation bags at export. No browser queries a release table.
 
 ## Proposed relations

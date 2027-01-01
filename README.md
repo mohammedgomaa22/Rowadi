@@ -25,7 +25,7 @@ In local dev and preview, slashless directory requests return 404. Missing pages
 
 ## Architecture
 
-The [CMS architecture proposal](docs/cms-architecture.md) links the future database, publishing and implementation plans for 00.06. The current build still uses local JSON.
+The [foundation review](docs/foundation-review.md) records the 00.07 checks, outstanding decisions and recommended sequencing for the [CMS proposal](docs/cms-architecture.md). The current build uses local JSON. No administrative or publishing backend is installed.
 
 Astro Static owns routing and builds with Vite internally. The former custom Vite MPA and partial expansion have been retired. No SSR adapter or framework hydration is required.
 

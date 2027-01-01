@@ -2,17 +2,19 @@
 
 Proposed workflow only. No hook, API token, GitHub workflow, cloud project or database operation is authorized here. See [data model](database-design.md) and [rollout gates](cms-implementation-plan.md).
 
+The [00.07 review](foundation-review.md) recommends an owner-reviewed content-only release first. The hook below is a conditional future option for one-click publishing, subject to a successful staging proof.
+
 ## Choose the production code independently
 
 | Alternative | Assessment |
 | --- | --- |
 | Commit approved JSON to main | Reproducible, but gives content automation repository write access, adds merge conflicts and permanently records accidental disclosures. |
 | CI checkout of a pinned SHA and direct upload | Precise control but adds another deployment authority, credentials and an integration to operate beside Git-based Pages. |
-| **One production Pages Deploy Hook on main and an immutable snapshot** | Recommended. Keeps the current Git integration and requires no Git write token in the CMS. Requires a strict production lock, commit check and status reconciliation. |
+| **One production Pages Deploy Hook on main and an immutable snapshot** | Conditional automation option. Keeps the current Git integration and requires no Git write token in the CMS. Requires a strict production lock, commit check and status reconciliation. |
 
 A [Pages Deploy Hook](https://developers.cloudflare.com/pages/configuration/deploy-hooks/) selects a **branch**. It cannot by itself pin a commit or carry a trusted snapshot ID. Treat its URL as a password. Only the publisher can POST it. Keep the branch, project, endpoint, allowed origin and release policy in trusted configuration. Never accept them from CMS fields.
 
-**Initial blocker.** At review, main is f8a7fa3 (00.04) and develop is ef4a43e (00.05). Neither has a snapshot loader. No content deployment is safe today. First ship the reviewed SEO foundation, loader, build checks and compatible admin package through a separately authorized production code release. Keep main, npm run build and dist. Preserve both launch roots. Seed the last known good snapshot from approved public values and prove identical visible output before enabling the publisher. Never silently substitute local JSON after cutover.
+**Initial blocker.** At the 00.07 review, main is f8a7fa3 (00.04) and develop is 70a8408 (00.06). Neither has a snapshot loader. Snapshot deployment is unsafe today. First ship the reviewed SEO foundation, loader, build checks and compatible admin package through a separately authorized production code release. Keep main, npm run build and dist. Preserve both launch roots. Seed the last known good snapshot from approved public values and prove identical visible output before enabling the publisher. Never silently substitute local JSON after cutover.
 
 ## What Publish means
 

@@ -1,6 +1,8 @@
 # Future CMS implementation sequence · 00.06
 
-Planning only. Read [architecture and screens](cms-architecture.md), [schema and RLS](database-design.md), [publishing and recovery](publishing-workflow.md) and [current provider contracts](content.md). These are proposed future work packages. They do not authorize implementation, phase 00.07 or a website launch.
+Planning only. Read [architecture and screens](cms-architecture.md), [schema and RLS](database-design.md), [publishing and recovery](publishing-workflow.md) and [current provider contracts](content.md). These are proposed future work packages. They do not authorize implementation or a website launch.
+
+Apply the [00.07 review](foundation-review.md) before scheduling these steps. The publishing automation steps are conditional on a need for one-click publishing and a successful staging proof.
 
 ## Decisions for the owner
 
@@ -40,4 +42,4 @@ Use develop for implementation after approval. Each row depends on the identifie
 
 ## Current local validation boundary
 
-Run node scripts/test-content.mjs, node scripts/test-provider.mjs, npm run lint, npm test, node scripts/test-home.mjs, node scripts/test-services.mjs and npm run test:isolation. Check git status -sb and git diff --check. These exercise the existing local application. They do not prove any future account, RLS, upload, form, release or rollback behavior. Phase 00.07 remains pending owner approval.
+Run node scripts/test-content.mjs, node scripts/test-provider.mjs, npm run lint, npm test, node scripts/test-home.mjs, node scripts/test-services.mjs and npm run test:isolation. Check git status -sb and git diff --check. These exercise the existing local application. They do not prove any future account, RLS, upload, form, release or rollback behavior. The 00.07 findings await owner review.
