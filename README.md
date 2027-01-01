@@ -25,6 +25,8 @@ In local dev and preview, slashless directory requests return 404. Missing pages
 
 ## Architecture
 
+The [CMS architecture proposal](docs/cms-architecture.md) links the future database, publishing and implementation plans for 00.06. The current build still uses local JSON.
+
 Astro Static owns routing and builds with Vite internally. The former custom Vite MPA and partial expansion have been retired. No SSR adapter or framework hydration is required.
 
 - `src/pages/` supplies home and error routes. `src/layouts/SiteLayout.astro` sets language, metadata and early theme selection. `src/components/` renders shared presentation and SVG artwork.

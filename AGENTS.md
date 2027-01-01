@@ -4,7 +4,7 @@ Build a bilingual marketing and lead-generation site for a digital studio servin
 ## Boundaries
 - Keep main production-only. Use develop for active work. Check git status -sb and switch to develop before edits. No commit, push, merge or deployment without explicit owner approval. Keep Cloudflare Pages on main, npm run build and dist.
 - Read the SEO and release rules in docs/content.md. Only / and /en/ are indexable. Keep home previews noindex. Publication alone never authorizes a public route.
-- 00.05 (static SEO and route foundation) is implemented locally on develop, pending owner review. 00.06 (CMS and publishing architecture) has not started. Run node scripts/test-provider.mjs with the content checks. Keep src/lib/content/provider.mjs out of browser code.
+- 00.05 is committed on develop. 00.06 is a documentation-only proposal awaiting owner review. Start at docs/cms-architecture.md. No CMS implementation or 00.07 work is authorized by the plan. Run node scripts/test-provider.mjs with the content checks. Keep src/lib/content/provider.mjs out of browser code.
 - Work only on the phase authorized by the owner. Never install dependencies, migrate frameworks, redesign, commit or push without explicit approval. Preserve unrelated user edits.
 - Do not modify Coming Soon (/), its assets or behavior, original logo or favicon. Protect the approved desktop header, mobile drawer, hero, Three.js artwork, services, footer, both themes and reduced motion. Test shared CSS changes against launch.
 - Astro Static generates one dist for /, /home/, /404.html and /en/ equivalents. See README for commands and local HTTP behavior. Keep scripts/launch.mjs isolated and register Tailwind sources explicitly in main.css and site.css.
