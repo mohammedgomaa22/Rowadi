@@ -24,6 +24,29 @@ if (!reduced.matches && !navigator.connection?.saveData) {
 }
 
 const services = document.querySelector('.home-services');
+const packages = document.querySelector('#packages');
+if (packages) {
+  let cleanup, observer, generation = 0;
+  function start() {
+    const current = ++generation;
+    observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      import('./modules/packages-animations.js').then(({ mountPackages }) => {
+        if (current === generation && !cleanup) cleanup = mountPackages(packages);
+      }).catch(() => packages.classList.add('static-story'));
+    }, { rootMargin: '400px' });
+    observer.observe(packages);
+  }
+  start();
+  window.addEventListener('pagehide', () => {
+    generation++;
+    observer.disconnect();
+    cleanup?.();
+    cleanup = undefined;
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) start(); });
+}
 if (services && !reduced.matches) {
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;

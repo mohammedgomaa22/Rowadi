@@ -1,0 +1,69 @@
+---
+const { index: i, id } = Astro.props;
+const paint = (key) => 'url(#' + id + key + ')';
+const points = [[75,103],[445,103],[75,285],[445,285]];
+---
+<svg viewBox="0 0 520 390" aria-hidden="true" class="folio-art">
+  <defs>
+    <linearGradient id={id+'g'} x2="1" y2="1">
+      <stop stop-color="#fff0bd"/><stop offset=".52" stop-color="#cb9e51"/><stop offset="1" stop-color="#765329"/>
+    </linearGradient>
+    <linearGradient id={id+'n'} x2=".7" y2="1">
+      <stop stop-color="#285368"/><stop offset="1" stop-color="#081a32"/>
+    </linearGradient>
+    <pattern id={id+'folioGrid'} width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#a3d9dd" opacity=".13"/></pattern>
+    <g id={id+'window'}>
+      <rect x="4" y="12" width="260" height="186" rx="12" fill="#020f20" opacity=".65"/>
+      <rect width="260" height="186" rx="12" fill={paint('n')} stroke={paint('g')} stroke-width="1.6"/>
+      <path d="M0 25H260" stroke="#fff" opacity=".22"/>
+      {[14,23,32].map(x=><circle cx={x} cy="13" r="2" fill="#e9c582"/>)}
+      <path d="M18 61H108M18 73H78" stroke="#ffebbb" stroke-width="6"/>
+      <path d="M18 88H113M18 95H88" stroke="#a9c9d5" stroke-width="2"/>
+      <rect x="18" y="108" width="43" height="12" rx="6" fill="#52dfbe"/>
+      <path d="M147 126V88Q147 58 190 39Q233 58 233 88V126Z" fill={paint('g')}/>
+      <circle cx="189" cy="79" r="14" fill="#fff1bf"/>
+      <path d="M147 126V94Q183 93 216 126M165 126Q194 92 233 90V126" fill="#104353"/>
+      {[18,96,174].map(x=><rect x={x} y="142" width="68" height="27" rx="3" fill="#b5e1ef" opacity=".2"/>)}
+    </g>
+  </defs>
+  <rect width="520" height="390" fill={paint('folioGrid')}/>
+  <g fill="none" stroke="#d3ac65" opacity=".45">
+    {[0,45].map(a=><rect x="137" y="72" width="246" height="246" transform={'rotate('+a+' 260 195)'}/>)}
+    <circle cx="260" cy="195" r="166" stroke-dasharray="1 5" stroke-width="2"/>
+    <circle cx="260" cy="195" r="143"/>
+  </g>
+  {i===0 && <g transform="translate(77 81) rotate(-5 160 112)">
+    <use href={'#'+id+'window'} transform="scale(1.23)"/>
+    <g transform="translate(282 98) rotate(12)">
+      <rect width="84" height="155" rx="14" fill={paint('n')} stroke="#f4dba4" stroke-width="2"/>
+      <path d="M31 9H53M12 99H72M12 107H54" stroke="#efd599" stroke-width="3"/>
+      <path d="M12 86V50Q12 32 42 20Q72 32 72 50V86Z" fill={paint('g')}/>
+      <rect x="12" y="123" width="42" height="10" rx="5" fill="#52dfbe"/>
+    </g>
+  </g>}
+  {i===1 && <g>
+    <path d="M260 187V232M86 260V225H434V260" fill="none" stroke="#64e8ce" stroke-width="2"/>
+    <use href={'#'+id+'window'} transform="translate(151 42) scale(.84)"/>
+    {[0,1,2].map(j=><use href={'#'+id+'window'} transform={'translate('+(13+j*174)+' 249) scale(.56)'}/>)}
+  </g>}
+  {i>=2 && <g>
+    {points.map(([x,y],j)=><g>
+      <path d={`M260 195 H${x} V${y}`} stroke="#53e3cb" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+      <rect x={x-33} y={y-33} width="66" height="66" rx={i===2?12:33} fill={paint('n')} stroke="#daba76"/>
+      <g transform={`translate(${x} ${y})`} stroke="#f4cd83" stroke-width="3" fill="none">
+        <path d={['M-16 -14H16V14H-16ZM-16 -5H16M-5 -5V14','M-15 15V0M0 15V-16M15 15V-7','M-7 -10L-18 0L-7 10M7 -10L18 0L7 10','M-17 -8L0 -17L17 -8L0 1ZM-17 1L0 10L17 1M-17 10L0 19L17 10'][j]}/>
+      </g>
+    </g>)}
+    {i===2 ? <g>
+      <use href={'#'+id+'window'} transform="translate(141 103) scale(.91)"/>
+      <rect x="232" y="228" width="160" height="84" rx="10" fill={paint('n')} stroke="#89f1d7"/>
+      <path d="M248 288L275 266L299 277L337 247L352 260L378 241" fill="none" stroke="#52dfbe" stroke-width="4"/>
+    </g> : <g>
+      {[72,36,0].map(d=><g transform={'translate(260 '+(155+d)+')'}>
+        <path d="M-105 0V14L0 72L105 14V0" fill="#102c43" stroke="#cfaa67"/>
+        <path d="M-105 0L0 -58L105 0L0 58Z" fill={d?paint('n'):paint('g')} stroke="#ffe7ae" stroke-width="2"/>
+      </g>)}
+      <path d="M260 119L274 146L323 155L274 164L260 191L246 164L197 155L246 146Z" fill="#103347"/>
+    </g>}
+  </g>}
+</svg>

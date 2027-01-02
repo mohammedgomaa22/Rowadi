@@ -1,46 +1,67 @@
 ---
 import { content } from '../lib/content/site.mjs';
+import PackageArt from './PackageArt.astro';
 const { locale, home, site, ui } = Astro.props;
 const copy = home.packages;
 const offers = content.getPackages(locale, { serviceId: 'svc-01' })
   .filter(item => item.availability === 'available' && item.pricing.mode === 'quote');
 const contact = site.contact.whatsapp;
+const number = n => String(n).padStart(2,'0');
+const artwork = ['pkg-web-01','pkg-web-02','pkg-web-03','pkg-web-04'];
 ---
 {copy && offers.length > 0 && (
   <section id="packages" aria-labelledby="packages-heading">
+    <svg class="library" aria-hidden="true" width="0" height="0">
+      <defs>{offers.map(item => <g id={'art-'+item.id}><PackageArt id={item.id} index={artwork.indexOf(item.id)}/></g>)}</defs>
+    </svg>
     <header>
       <h2 id="packages-heading">{copy.heading}</h2>
-      <p>{copy.description}</p>
+      <div><p>{copy.description}</p><p class="guide">{copy.help}</p></div>
     </header>
-    <p class="guide">{copy.help}</p>
-    {offers.map((item, index) => (
-      <details open={index === 0}>
-        <summary>
-          <span class="serial" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-          <strong>{item.name}</strong>
-          <span class="tag">{item.tagline}</span>
-          <span class="toggle" aria-hidden="true"></span>
-        </summary>
-        <div class="scope">
-          <div>
-            <p>{item.description}</p>
-            {item.note && <p class="condition">{item.note}</p>}
-          </div>
-          <div>
-            {item.featureLabel && <h3>{item.featureLabel}</h3>}
-            <ul>{item.features.map(feature => <li>{feature}</li>)}</ul>
-          </div>
-          {item.options && <div class="options">
-            <h3>{item.optionLabel}</h3>
-            <ul>{item.options.map(option => <li>{option}</li>)}</ul>
-          </div>}
-          <a href={contact} aria-label={`${item.cta ?? ui.studioNav.quote} — ${item.name}`}>{item.cta ?? ui.studioNav.quote}</a>
+    <div class="journey">
+      <div class="stage">
+        <nav aria-labelledby="packages-heading">
+          {offers.map((item,i) => <a href={'#'+item.id} aria-label={number(i+1)+' '+item.name} title={item.name}>{number(i+1)}</a>)}
+        </nav>
+        <div class="canvas" aria-hidden="true">
+          {offers.map((item,i)=><div class="layer" data-current={i===0?'yes':'no'}>
+            <svg viewBox="0 0 520 390"><use href={'#art-'+item.id}/></svg>
+          </div>)}
         </div>
-      </details>
-    ))}
+        <div class="readout">
+          <span dir="ltr"><b>01</b> / {number(offers.length)}</span>
+          <div class="meter"><i></i></div>
+          <a class="action" href={contact}>{ui.studioNav.quote}</a>
+        </div>
+      </div>
+      <div class="chapters">
+        {offers.map((item,i) => (
+          <article id={item.id} tabindex="-1" aria-labelledby={item.id+'-name'}>
+            <div class="plate" aria-hidden="true">
+              <svg viewBox="0 0 520 390"><use href={'#art-'+item.id}/></svg>
+            </div>
+            <div class="story">
+              <h3 id={item.id+'-name'}><span aria-hidden="true">{number(i+1)}</span>{item.name}</h3>
+              {item.tagline && <p class="tag">{item.tagline}</p>}
+              <p>{item.description}</p>
+              <div class="scope">
+                {item.featureLabel && <h4>{item.featureLabel}</h4>}
+                <ul>{item.features.map(feature => <li>{feature}</li>)}</ul>
+              </div>
+              {item.options && <div class="options">
+                <h4>{item.optionLabel}</h4>
+                <ul>{item.options.map(option => <li>{option}</li>)}</ul>
+              </div>}
+              {item.note && <p class="condition">{item.note}</p>}
+              <a class="action" href={contact} aria-label={`${item.cta ?? ui.studioNav.quote} — ${item.name}`}>{item.cta ?? ui.studioNav.quote}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
     <div class="closing">
       <div><h3>{copy.closing}</h3><p>{copy.message}</p></div>
-      <a href={contact}>{copy.contact}</a>
+      <a class="action" href={contact}>{copy.contact}</a>
     </div>
     <p class="terms">{copy.note}</p>
   </section>
